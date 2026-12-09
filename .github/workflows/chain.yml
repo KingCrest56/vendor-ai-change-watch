@@ -1,0 +1,45 @@
+name: Decision chain
+
+# After a decision is merged, add it to the append-only chain on the decision-chain branch.
+# Each line holds the decision file's hash and a link to the line before, so editing or deleting
+# a signed decision, or the chain itself, is detectable. The decision check verifies it on every pull request.
+
+on:
+  push:
+    branches: [main]
+    paths: ["decisions/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # the decision-chain branch only
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Append new decisions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin decision-chain > /dev/null; then
+            git fetch -q origin decision-chain:decision-chain
+            git worktree add -q chain decision-chain
+          else
+            git worktree add -q --detach chain
+            git -C chain checkout -q --orphan decision-chain
+            git -C chain rm -rqf .
+          fi
+          vendorwatch chain append --chain chain/chain.txt --decisions decisions
+          printf '# Decision chain\n\nAppend-only. One line per signed decision: link hash, file hash, file name. Written by the Decision chain workflow; never edit by hand.\n' > chain/README.md
+          git -C chain add chain.txt README.md
+          git -C chain commit -qm "Chain decisions as of ${GITHUB_SHA::7}" || exit 0
+          git -C chain push -q origin decision-chain

@@ -1,0 +1,23 @@
+name: I noticed a vendor AI change
+description: Tell Third-Party Risk about an AI change the watch has not caught yet (an email notice, a release note, a sales call).
+labels: [intake]
+body:
+  - type: input
+    id: vendor
+    attributes: {label: Vendor, description: "Name or ID from vendors/register.yaml"}
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What changed
+      options: [New AI provider or subprocessor, AI training on our data, New or switched-on AI feature, Longer retention, New data location, Assurance report, Something the vendor wrote about AI, Other]
+    validations: {required: true}
+  - type: textarea
+    id: words
+    attributes: {label: The vendor's exact words, description: "Paste the notice or link to it. Quotes beat summaries."}
+    validations: {required: true}
+  - type: input
+    id: seen
+    attributes: {label: When did you first see it?, placeholder: YYYY-MM-DD}
+  - type: markdown
+    attributes: {value: "Third-Party Risk adds the change to the vendor's next capture, so the rules, the due date and the decision path apply the same way as to anything the watch finds. If the watch should have caught it, that is a gap in the rules and gets a test."}

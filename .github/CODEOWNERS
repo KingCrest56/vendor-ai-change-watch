@@ -1,0 +1,14 @@
+# Who must approve each kind of change. In this demo one account holds every role; in a real
+# deployment each line names a different team, so no one can both make and approve a decision.
+#   decisions/     the vendor's business owner records it; Third-Party Risk approves the record
+#   policy.yaml    the risk committee: due dates, co-signing, what counts as AI
+#   owners.yaml    Risk: who may decide for each vendor
+#   vendors/       Procurement and Third-Party Risk: tiers, data and contract terms
+#   vendorwatch/   Security Architecture: the rules themselves
+#   .github/       Security Architecture: the workflows that enforce them
+/decisions/    @KingCrest56
+/policy.yaml   @KingCrest56
+/owners.yaml   @KingCrest56
+/vendors/      @KingCrest56
+/vendorwatch/  @KingCrest56
+/.github/      @KingCrest56

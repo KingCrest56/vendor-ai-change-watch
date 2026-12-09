@@ -1,0 +1,20 @@
+name: This finding is wrong
+description: Tell us a finding is a false alarm, has the wrong severity, or went to the wrong person. Every dispute is counted.
+labels: [dispute]
+body:
+  - type: input
+    id: change
+    attributes: {label: Change ID, placeholder: V-01-2026-11-16-AIW-01}
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options: [Not an AI change at all, Severity too high, Severity too low, Wrong owner or co-signer, Wrong due date or deadline]
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why, description: "What the rule missed. A dispute that holds up becomes a test case and a rule fix."}
+    validations: {required: true}
+  - type: markdown
+    attributes: {value: "A finding stays open while disputed: only a decision closes it. Disputes are counted, because a watch people ignore is worse than none. The target is fewer than 1 in 10 findings disputed and upheld."}
