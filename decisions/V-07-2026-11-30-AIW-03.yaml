@@ -1,0 +1,9 @@
+change: V-07-2026-11-30-AIW-03
+outcome: turn_off
+decided_by: dir-it
+co_signed_by: []
+date: 2026-12-09
+expires: 2027-06-09
+evidence:
+- CHG-4102
+rationale: Switched Channel recap off for our tenant until a two-week pilot with Privacy shows what it stores and who can see the recaps.
