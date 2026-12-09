@@ -12,7 +12,7 @@ Every vendor we approved can add AI between reviews. This page shows what change
 | Past their decision date | 1 | 0 | Action needed |
 | Objection deadlines missed this month | 0 | 0 | On target |
 | Tier 1 vendors that may train on our data, undecided | 0 | 0 | On target |
-| Median days from detection to decision | 6 | 7 | On target |
+| Median days from detection to decision | 5 | 7 | On target |
 | Decisions expired or reopened at renewal | 0 | 0 | On target |
 | Watch self-test (planted changes caught) | 149 of 149 | 149 of 149 | On target |
 
@@ -39,7 +39,7 @@ None this month.
   - Harbor HR: an AI feature changed or hid its model provider (Benefits assistant), high
   - Pulse Survey: a new AI provider is processing your data (Quillmind), medium
   - Brightdesk: a new or changed AI feature uses your content (Ticket summaries), medium
-- 7 decision(s) recorded by owners.
+- 5 decision(s) recorded by owners, and 2 re-decided at contract renewal.
 
 ## Top open items and who owns them
 

@@ -95,7 +95,7 @@ class Mock(http.server.BaseHTTPRequestHandler):
 
     def do_PATCH(self):
         body = self._body()
-        sys_id = self.path.rsplit("/", 1)[1]
+        sys_id = self.path.split("?")[0].rsplit("/", 1)[1]
         Mock.calls.append(("PATCH", self.path, body))
         Mock.records[sys_id].update(body)
         self._send(200, {"result": {"sys_id": sys_id}})
@@ -129,6 +129,7 @@ def test_servicenow_creates_then_updates_then_closes_one_record(world, mock_sn):
     assert mock_sn.upsert(item, vendors["V-01"], owners, "summary")[0] == "closed"
     assert rec["state"] == "3"
     assert Mock.calls[0][2].startswith("Basic ")
+    assert all("sysparm_input_display_value=true" in c[1] for c in Mock.calls if c[0] in ("POST", "PATCH"))
 
 
 @pytest.mark.parametrize("url", ["http://acme.service-now.com", "https://evil.example.com",

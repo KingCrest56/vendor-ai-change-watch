@@ -39,6 +39,7 @@ class Item:
     decision: Decision | None = None
     problems: list = field(default_factory=list)
     objection_missed: bool = False
+    first_decided: dt.date | None = None   # the first valid decision, for time-to-decide
 
     @property
     def open(self) -> bool:
@@ -63,7 +64,8 @@ def status(found: list[Finding], decisions: dict[str, list[Decision]], vendors, 
             state = "past_due" if f.due and as_of > f.due else "open"
         missed = bool(f.objection_deadline and as_of > f.objection_deadline and
                       not any(d.date <= f.objection_deadline for d in valid))
-        items.append(Item(f, state, latest or (made[-1] if made else None), problems, missed))
+        items.append(Item(f, state, latest or (made[-1] if made else None), problems, missed,
+                          valid[0].date if valid else None))
     return items
 
 

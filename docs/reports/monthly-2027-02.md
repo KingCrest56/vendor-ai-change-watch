@@ -30,7 +30,7 @@ Every vendor we approved can add AI between reviews. This page shows what change
 
 ## Decisions needed from executives
 
-None this month.
+1. Parcel Sign: the right to object to Arcadia Models lapsed on 2027-02-22 without a decision in time. Director, Client Services to choose between renegotiating and exiting.
 
 ## What happened this month
 

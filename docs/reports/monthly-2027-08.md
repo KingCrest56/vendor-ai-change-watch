@@ -12,7 +12,7 @@ Every vendor we approved can add AI between reviews. This page shows what change
 | Past their decision date | 0 | 1 | On target |
 | Objection deadlines missed this month | 0 | 0 | On target |
 | Tier 1 vendors that may train on our data, undecided | 0 | 0 | On target |
-| Median days from detection to decision | 5.5 | 6 | On target |
+| Median days from detection to decision | 5 | 5 | On target |
 | Decisions expired or reopened at renewal | 0 | 0 | On target |
 | Watch self-test (planted changes caught) | 149 of 149 | 149 of 149 | On target |
 
@@ -41,7 +41,7 @@ None this month.
   - Talentry: a new AI provider is processing your data (Tessellate AI), medium
   - Talentry: the vendor gave less notice than the contract requires (Tessellate AI), medium
   - Ledgerline: the vendor changed what it says about AI (AI wording), low
-- 6 decision(s) recorded by owners.
+- 5 decision(s) recorded by owners, and 1 re-decided at contract renewal.
 
 ## Top open items and who owns them
 

@@ -19,6 +19,7 @@ from .engine import Item
 
 PRIORITY = {"high": "2", "medium": "3", "low": "4"}
 OPEN, CLOSED = "1", "3"  # Task states: 1 Open, 3 Closed Complete
+DISPLAY = "sysparm_input_display_value=true"  # so the assignment group can be given by name
 
 
 class ServiceNowError(RuntimeError):
@@ -85,11 +86,11 @@ class ServiceNow:
         if existing:
             if existing.get("state") == record["state"] == CLOSED:
                 return "unchanged", existing["sys_id"]
-            res = self._call("PATCH", f"/api/now/table/{self.table}/{existing['sys_id']}", record)
+            res = self._call("PATCH", f"/api/now/table/{self.table}/{existing['sys_id']}?{DISPLAY}", record)
             return ("closed" if not item.open else "updated"), res.get("result", {}).get("sys_id", existing["sys_id"])
         if not item.open:
             return "skipped", ""
-        res = self._call("POST", f"/api/now/table/{self.table}", record)
+        res = self._call("POST", f"/api/now/table/{self.table}?{DISPLAY}", record)
         return "created", res.get("result", {}).get("sys_id", "")
 
 

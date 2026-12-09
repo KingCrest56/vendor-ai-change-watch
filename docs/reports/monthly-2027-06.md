@@ -12,7 +12,7 @@ Every vendor we approved can add AI between reviews. This page shows what change
 | Past their decision date | 0 | 0 | On target |
 | Objection deadlines missed this month | 0 | 0 | On target |
 | Tier 1 vendors that may train on our data, undecided | 0 | 0 | On target |
-| Median days from detection to decision | 7 | 11.5 | On target |
+| Median days from detection to decision | 7 | 7 | On target |
 | Decisions expired or reopened at renewal | 0 | 0 | On target |
 | Watch self-test (planted changes caught) | 149 of 149 | 149 of 149 | On target |
 

@@ -142,9 +142,8 @@ def kris(items: list[Item], vendors, snaps, as_of: dt.date, month_start: dt.date
     past_due = [i for i in items if i.state == "past_due"]
     missed_now = [i for i in items if i.objection_missed and i.finding.objection_deadline >= month_start]
     lapsed = [i for i in items if i.state == "lapsed"]
-    decided_in_month = [i for i in items if i.decision and i.state in ("decided", "lapsed")
-                        and month_start <= i.decision.date <= as_of]
-    days = [(i.decision.date - i.finding.detected).days for i in decided_in_month]
+    decided_in_month = [i for i in items if i.first_decided and month_start <= i.first_decided <= as_of]
+    days = [(i.first_decided - i.finding.detected).days for i in decided_in_month]
     median = statistics.median(days) if days else None
     t1 = _tier1_training(items, vendors, snaps, as_of)
     caught, total = selftest
@@ -168,22 +167,32 @@ def kris(items: list[Item], vendors, snaps, as_of: dt.date, month_start: dt.date
     ]
 
 
-def exec_decisions(items: list[Item], vendors, owners, snaps, as_of: dt.date) -> list[str]:
+def exec_decisions(items: list[Item], vendors, owners, snaps, as_of: dt.date, month_start: dt.date | None = None) -> list[str]:
+    """What the monthly page asks executives to decide or push. Rules, not judgment, raise each one."""
+    month_start = month_start or as_of.replace(day=1)
     asks = []
     for i in items:
         f = i.finding
-        if i.state == "past_due" and f.severity == "high" and (as_of - f.due).days >= 7:
-            asks.append((0, f"Escalate: {vendors[f.vendor].name} — {lower_first(f.title)} ({f.subject}). "
-                            f"{owners.roles[f.decide]['title']} has not decided; {(as_of - f.due).days} days past due."))
-    for i in items:
-        f = i.finding
-        if i.open and f.objection_deadline and as_of <= f.objection_deadline <= as_of + dt.timedelta(days=7):
-            asks.append((1, f"Decide on {vendors[f.vendor].name}'s new AI provider ({f.subject}) by "
-                            f"{f.objection_deadline}; after that the right to object is gone."))
+        owner = owners.roles[f.decide]["title"]
+        name = vendors[f.vendor].name
+        if i.state == "past_due" and f.severity == "high":
+            asks.append((0, f"Escalate: {name}, {lower_first(f.title)} ({f.subject}). "
+                            f"{owner} has not decided; {(as_of - f.due).days} days past due."))
+        if i.objection_missed and month_start <= f.objection_deadline <= as_of:
+            asks.append((1, f"{name}: the right to object to {f.subject} lapsed on {f.objection_deadline} without a "
+                            f"decision in time. {owner} to choose between renegotiating and exiting."))
+        if i.open and f.objection_deadline and as_of <= f.objection_deadline <= as_of + dt.timedelta(days=14):
+            asks.append((2, f"Decide on {name}'s new AI provider ({f.subject}) by {f.objection_deadline}; "
+                            f"after that the right to object is gone."))
     for vid in _tier1_training(items, vendors, snaps, as_of):
         owner = owners.roles[vendors[vid].business_owner]["title"]
-        asks.append((2, f"{vendors[vid].name} may now train AI on our data. {owner} to opt out, object or renegotiate."))
-    return [a for _, a in sorted(asks)][:5]
+        asks.append((3, f"{vendors[vid].name} may now train AI on our data. {owner} to opt out, object or renegotiate."))
+    seen, out = set(), []
+    for _, a in sorted(asks):
+        if a not in seen:
+            seen.add(a)
+            out.append(a)
+    return out[:5]
 
 
 def monthly(month: str, items: list[Item], prev_kris, vendors, owners, snaps, as_of: dt.date,
@@ -204,16 +213,19 @@ def monthly(month: str, items: list[Item], prev_kris, vendors, owners, snaps, as
     lines += ["", "<details><summary>What each indicator means</summary>", ""]
     lines += [f"- **{name}:** {meaning}" for name, _, _, meaning in k]
     lines += ["", "</details>", "", "## Decisions needed from executives", ""]
-    asks = exec_decisions(items, vendors, owners, snaps, as_of)
+    asks = exec_decisions(items, vendors, owners, snaps, as_of, start)
     lines += [f"{n}. {a}" for n, a in enumerate(asks, 1)] if asks else ["None this month."]
     new = [i for i in items if start <= i.finding.detected <= as_of]
-    made = [i for i in items if i.decision and start <= i.decision.date <= as_of and i.state in ("decided", "lapsed")]
+    made = [i for i in items if i.first_decided and start <= i.first_decided <= as_of]
     lines += ["", "## What happened this month", "",
               f"- {len(new)} AI change(s) detected across {len({i.finding.vendor for i in new})} vendor(s)."]
     for i in sorted(new, key=lambda i: (-ORDER[i.finding.severity], i.finding.detected))[:6]:
         f = i.finding
         lines.append(f"  - {vendors[f.vendor].name}: {lower_first(f.title)} ({md_safe(f.subject)}), {f.severity}")
-    lines.append(f"- {len(made)} decision(s) recorded by owners.")
+    renewed = [i for i in items if i.decision and i.first_decided and i.decision.date != i.first_decided
+               and start <= i.decision.date <= as_of]
+    lines.append(f"- {len(made)} decision(s) recorded by owners" +
+                 (f", and {len(renewed)} re-decided at contract renewal." if renewed else "."))
     open_items = sorted([i for i in items if i.open], key=lambda i: (-ORDER[i.finding.severity], i.finding.due))
     lines += ["", "## Top open items and who owns them", ""]
     if open_items:

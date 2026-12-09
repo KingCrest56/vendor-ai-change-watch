@@ -1,6 +1,6 @@
 # Vendor AI change report: October 2027
 
-Acme Financial (fictional) · for the CEO and the executive committee · as of 2027-10-31 · **Overall: Watch**
+Acme Financial (fictional) · for the CEO and the executive committee · as of 2027-10-31 · **Overall: On target**
 
 Every vendor we approved can add AI between reviews. This page shows what changed, who has decided, and what needs an executive. It is built only from the weekly watch; nothing here is typed by hand.
 
@@ -12,7 +12,7 @@ Every vendor we approved can add AI between reviews. This page shows what change
 | Past their decision date | 0 | 1 | On target |
 | Objection deadlines missed this month | 0 | 1 | On target |
 | Tier 1 vendors that may train on our data, undecided | 0 | 0 | On target |
-| Median days from detection to decision | 90 | 11 | Watch |
+| Median days from detection to decision | 6 | 6 | On target |
 | Decisions expired or reopened at renewal | 0 | 0 | On target |
 | Watch self-test (planted changes caught) | 149 of 149 | 149 of 149 | On target |
 
@@ -37,7 +37,7 @@ None this month.
 - 2 AI change(s) detected across 2 vendor(s).
   - Harbor HR: the vendor's AI-training terms got looser (AI training), high
   - Pulse Survey: the vendor changed what it says about AI (AI wording), medium
-- 10 decision(s) recorded by owners.
+- 5 decision(s) recorded by owners, and 5 re-decided at contract renewal.
 
 ## Top open items and who owns them
 

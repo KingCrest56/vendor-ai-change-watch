@@ -30,7 +30,7 @@ Every vendor we approved can add AI between reviews. This page shows what change
 
 ## Decisions needed from executives
 
-None this month.
+1. Escalate: Ledgerline, the vendor's assurance no longer covers what it does (SOC 2 opinion). Director, Finance Operations has not decided; 1 days past due.
 
 ## What happened this month
 
