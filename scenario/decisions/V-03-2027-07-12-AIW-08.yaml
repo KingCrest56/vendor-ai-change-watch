@@ -1,0 +1,11 @@
+change: V-03-2027-07-12-AIW-08
+outcome: renegotiate
+decided_by: vp-people
+co_signed_by:
+- privacy
+- procurement
+date: 2027-07-16
+expires: 2028-03-31
+evidence:
+- CHG-4111
+rationale: The change conflicts with the contract; Procurement is negotiating the terms back.

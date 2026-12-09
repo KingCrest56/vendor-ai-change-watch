@@ -1,0 +1,33 @@
+vendor: V-10
+captured: 2027-01-04
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Northwind Cloud
+  purpose: Hosting
+  location: Canada
+  effective: 2024-01-01
+- name: Mailstream
+  purpose: Email delivery
+  location: United States
+  effective: 2024-01-01
+ai_features: []
+terms:
+  ai_training: never
+  retention_days: 3650
+  locations:
+  - Canada
+assurance:
+  soc2_period_end: 2026-08-31
+  soc2_opinion: unqualified
+  carved_out:
+  - Northwind Cloud
+text:
+  terms: We do not use customer data to train AI models. We retain customer content for 3650 days. We process customer
+    data in Canada.
+  subprocessors: 'Northwind Cloud: Hosting, Canada, effective 2024-01-01. Mailstream: Email delivery, United States,
+    effective 2024-01-01.'
+  ai_features: No AI features are offered.
+  assurance: 'Our latest SOC 2 Type II report covers the period ending 2026-08-31, with an unqualified opinion.
+    These subservice organizations are carved out of the report: Northwind Cloud.'
+  ai_faq: Your administrator chooses which AI features are switched on. AI-powered features are labelled in the
+    product.

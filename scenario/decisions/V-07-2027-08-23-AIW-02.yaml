@@ -1,0 +1,11 @@
+change: V-07-2027-08-23-AIW-02
+outcome: turn_off
+decided_by: dir-it
+co_signed_by:
+- privacy
+- procurement
+date: 2027-08-27
+expires: 2027-08-31
+evidence:
+- CHG-4126
+rationale: Opted out of AI training in the admin console for our tenant.

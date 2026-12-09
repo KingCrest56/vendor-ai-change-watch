@@ -1,0 +1,37 @@
+vendor: V-04
+captured: 2027-08-16
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Northwind Cloud
+  purpose: Hosting
+  location: Canada
+  effective: 2024-01-01
+- name: Arcadia Models
+  purpose: Generative AI model provider
+  location: United States
+  effective: 2025-03-01
+ai_features:
+- name: Deal insights
+  default: 'off'
+  customer_content: true
+  model_provider: Quillmind
+terms:
+  ai_training: never
+  retention_days: 730
+  locations:
+  - Canada
+assurance:
+  soc2_period_end: 2027-03-31
+  soc2_opinion: unqualified
+  carved_out:
+  - Northwind Cloud
+  - Arcadia Models
+text:
+  terms: We do not use customer data to train AI models. We retain customer content for 730 days. We process customer
+    data in Canada.
+  subprocessors: 'Northwind Cloud: Hosting, Canada, effective 2024-01-01. Arcadia Models: Generative AI model provider,
+    United States, effective 2025-03-01.'
+  ai_features: Deal insights is off by default and uses your content. Deal insights runs on Quillmind.
+  assurance: 'Our latest SOC 2 Type II report covers the period ending 2027-03-31, with an unqualified opinion.
+    These subservice organizations are carved out of the report: Northwind Cloud, Arcadia Models.'
+  ai_faq: Administrators choose which AI features are switched on. AI-powered features are labelled in the product.

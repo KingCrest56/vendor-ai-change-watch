@@ -1,0 +1,10 @@
+change: V-08-2027-02-01-AIW-03
+outcome: turn_off
+decided_by: dir-claims
+co_signed_by:
+- privacy
+date: 2027-02-06
+expires: 2028-01-31
+evidence:
+- CHG-4128
+rationale: Switched the feature off for our tenant until a pilot is reviewed.

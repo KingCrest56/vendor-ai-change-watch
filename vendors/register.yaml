@@ -1,0 +1,311 @@
+organization: Acme Financial (fictional)
+note: Fictional vendors and contracts. Tier 1 holds client or employee data for a critical process.
+vendors:
+- id: V-01
+  name: Lumen Notes
+  service: Call and meeting notes
+  tier: 1
+  data:
+  - client_personal
+  - confidential
+  processes:
+  - Client calls
+  - Advice notes
+  owners:
+    business: dir-client-services
+    technical: collab-platform
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 90
+    allowed_locations:
+    - Canada
+    renewal: 2027-09-30
+- id: V-02
+  name: Ledgerline
+  service: Accounts payable automation
+  tier: 1
+  data:
+  - confidential
+  processes:
+  - Supplier payments
+  owners:
+    business: dir-finance-ops
+    technical: finance-systems
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2027-12-31
+- id: V-03
+  name: Harbor HR
+  service: HR and payroll
+  tier: 1
+  data:
+  - employee_personal
+  - health
+  processes:
+  - Payroll
+  - Benefits
+  owners:
+    business: vp-people
+    technical: hr-systems
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 2555
+    allowed_locations:
+    - Canada
+    renewal: 2028-03-31
+- id: V-04
+  name: Quorum CRM
+  service: Client relationship management
+  tier: 1
+  data:
+  - client_personal
+  - confidential
+  processes:
+  - Sales pipeline
+  - Client service
+  owners:
+    business: dir-sales-ops
+    technical: crm-platform
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 730
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2027-06-30
+- id: V-05
+  name: Parcel Sign
+  service: Electronic signatures
+  tier: 2
+  data:
+  - client_personal
+  processes:
+  - Policy documents
+  owners:
+    business: dir-client-services
+    technical: it-platforms
+  contract:
+    subprocessor_notice_days: 14
+    right_to_object: true
+    ai_training_on_our_data: opt_in_only
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2027-11-30
+- id: V-06
+  name: Brightdesk
+  service: IT service desk
+  tier: 2
+  data:
+  - employee_personal
+  - confidential
+  processes:
+  - IT support
+  owners:
+    business: dir-it
+    technical: it-platforms
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: false
+    ai_training_on_our_data: opt_in_only
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2027-10-31
+- id: V-07
+  name: Northstar Chat
+  service: Team chat
+  tier: 2
+  data:
+  - confidential
+  - employee_personal
+  processes:
+  - Internal messaging
+  owners:
+    business: dir-it
+    technical: collab-platform
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2027-08-31
+- id: V-08
+  name: Claimwise
+  service: Claims document processing
+  tier: 1
+  data:
+  - client_personal
+  - health
+  processes:
+  - Claims intake
+  owners:
+    business: dir-claims
+    technical: claims-systems
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 180
+    allowed_locations:
+    - Canada
+    renewal: 2028-01-31
+- id: V-09
+  name: Talentry
+  service: Recruiting
+  tier: 2
+  data:
+  - employee_personal
+  processes:
+  - Hiring
+  owners:
+    business: vp-people
+    technical: hr-systems
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: opt_in_only
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2027-07-31
+- id: V-10
+  name: Atlas Docs
+  service: Document storage
+  tier: 1
+  data:
+  - confidential
+  - client_personal
+  processes:
+  - Records
+  owners:
+    business: dir-it
+    technical: it-platforms
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 3650
+    allowed_locations:
+    - Canada
+    renewal: 2028-06-30
+- id: V-11
+  name: Brandkit
+  service: Design tool
+  tier: 3
+  data:
+  - public
+  processes:
+  - Marketing design
+  owners:
+    business: dir-marketing
+    technical: it-platforms
+  contract:
+    subprocessor_notice_days: 0
+    right_to_object: false
+    ai_training_on_our_data: allowed
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    - European Union
+    renewal: 2027-05-31
+- id: V-12
+  name: Route Expense
+  service: Expense claims
+  tier: 2
+  data:
+  - employee_personal
+  - confidential
+  processes:
+  - Expense claims
+  owners:
+    business: dir-finance-ops
+    technical: finance-systems
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: opt_in_only
+    max_retention_days: 2555
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2027-12-31
+- id: V-13
+  name: Codelane
+  service: Code hosting
+  tier: 2
+  data:
+  - confidential
+  processes:
+  - Software delivery
+  owners:
+    business: dir-engineering
+    technical: it-platforms
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2027-09-30
+- id: V-14
+  name: Webinarly
+  service: Webinars
+  tier: 3
+  data:
+  - internal
+  - public
+  processes:
+  - Client events
+  owners:
+    business: dir-marketing
+    technical: collab-platform
+  contract:
+    subprocessor_notice_days: 14
+    right_to_object: false
+    ai_training_on_our_data: allowed
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2027-04-30
+- id: V-15
+  name: Pulse Survey
+  service: Employee surveys
+  tier: 2
+  data:
+  - employee_personal
+  processes:
+  - Engagement survey
+  owners:
+    business: vp-people
+    technical: hr-systems
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: opt_in_only
+    max_retention_days: 730
+    allowed_locations:
+    - Canada
+    renewal: 2027-08-31

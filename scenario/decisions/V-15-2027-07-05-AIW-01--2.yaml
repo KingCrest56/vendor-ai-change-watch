@@ -1,0 +1,10 @@
+change: V-15-2027-07-05-AIW-01
+outcome: renegotiate
+decided_by: vp-people
+co_signed_by: []
+date: 2027-09-03
+expires: 2028-09-02
+evidence:
+- CHG-4155
+rationale: 'Re-decided at contract renewal: Objected to the new subprocessor under the contract; it may not process
+  our data.'

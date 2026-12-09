@@ -1,0 +1,10 @@
+change: V-03-2027-07-12-AIW-03
+outcome: turn_off
+decided_by: vp-people
+co_signed_by:
+- privacy
+date: 2027-07-19
+expires: 2028-03-31
+evidence:
+- CHG-4110
+rationale: Switched the feature off for our tenant until a pilot is reviewed.

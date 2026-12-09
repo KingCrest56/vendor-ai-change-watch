@@ -1,0 +1,25 @@
+# Who may decide what. Fictional people. In a real deployment each role maps to a different
+# person and a different GitHub account; in this demo one account holds every role.
+# servicenow_group is the assignment group a ServiceNow task goes to, if ServiceNow is connected.
+roles:
+  # business owners: accountable for each vendor and the only people who decide on its changes
+  dir-client-services: {name: Dana Ruiz, title: "Director, Client Services", github: KingCrest56, servicenow_group: Client Services}
+  dir-finance-ops: {name: Malik Osei, title: "Director, Finance Operations", github: KingCrest56, servicenow_group: Finance Operations}
+  vp-people: {name: Priya Nand, title: "VP, People", github: KingCrest56, servicenow_group: People Operations}
+  dir-sales-ops: {name: Owen Clarke, title: "Director, Sales Operations", github: KingCrest56, servicenow_group: Sales Operations}
+  dir-claims: {name: Sofia Marchetti, title: "Director, Claims", github: KingCrest56, servicenow_group: Claims}
+  dir-it: {name: Jordan Lee, title: "Director, IT Services", github: KingCrest56, servicenow_group: IT Services}
+  dir-marketing: {name: Ama Boateng, title: "Director, Marketing", github: KingCrest56, servicenow_group: Marketing}
+  dir-engineering: {name: Chen Wei, title: "Director, Engineering", github: KingCrest56, servicenow_group: Engineering}
+  # consulted roles: they co-sign high-severity decisions that touch their area
+  privacy: {name: Leah Martin, title: "Privacy Officer", github: KingCrest56, servicenow_group: Privacy Office}
+  procurement: {name: Tom Barrett, title: "Head of Procurement", github: KingCrest56, servicenow_group: Procurement}
+  tprm: {name: Nadia Haddad, title: "Third-Party Risk Lead", github: KingCrest56, servicenow_group: Third-Party Risk}
+  # technical owners: apply a setting change the business owner decides on
+  collab-platform: {name: Ravi Shah, title: "Collaboration Platform Lead", github: KingCrest56, servicenow_group: Collaboration Platforms}
+  finance-systems: {name: Grace Kim, title: "Finance Systems Lead", github: KingCrest56, servicenow_group: Finance Systems}
+  hr-systems: {name: Luis Romero, title: "HR Systems Lead", github: KingCrest56, servicenow_group: HR Systems}
+  crm-platform: {name: Hannah Fox, title: "CRM Platform Lead", github: KingCrest56, servicenow_group: CRM Platform}
+  claims-systems: {name: Victor Ng, title: "Claims Systems Lead", github: KingCrest56, servicenow_group: Claims Systems}
+  it-platforms: {name: Erin Walsh, title: "IT Platforms Lead", github: KingCrest56, servicenow_group: IT Platforms}
+consult_roles: [privacy, procurement, tprm]

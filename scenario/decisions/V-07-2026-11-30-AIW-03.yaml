@@ -1,0 +1,9 @@
+change: V-07-2026-11-30-AIW-03
+outcome: turn_off
+decided_by: dir-it
+co_signed_by: []
+date: 2026-12-07
+expires: 2027-08-31
+evidence:
+- CHG-4124
+rationale: Switched the feature off for our tenant until a pilot is reviewed.

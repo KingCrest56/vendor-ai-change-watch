@@ -1,0 +1,74 @@
+# How the watch decides what matters. Owned by the risk committee (see CODEOWNERS).
+# Rules decide severity and routing from these values; the optional AI note never does.
+version: 1
+
+# Days a named owner has to decide, from the day the change is first seen.
+due_days: {high: 10, medium: 30, low: 60}
+
+# When the contract gives a right to object to a new subprocessor, the decision is due
+# this many days before the objection deadline, whichever comes first.
+object_buffer_days: 2
+
+# A decision lasts at most this long, and never past the contract's renewal date.
+max_decision_days: 365
+
+# Outcomes that change something must link their proof (a ticket ID like CHG-1234 or an https link).
+evidence_required_outcomes: [turn_off, renegotiate, object, exit]
+
+# High-severity decisions need every consulted role to co-sign, not only the business owner.
+co_sign_severities: [high]
+
+# A SOC 2 report is stale this many days after its period ends (12 months plus a 3-month bridge).
+assurance_max_age_days: 455
+
+# Data classes. "Sensitive" drives severity; "personal" brings in the privacy officer.
+personal_data: [client_personal, employee_personal, health]
+sensitive_data: [client_personal, employee_personal, health, confidential]
+
+# How permissive a vendor's AI-training terms are, from least to most.
+training_order: [never, opt_in, opt_out, always]
+
+# A subprocessor counts as an AI provider if its purpose matches one of these patterns
+# or its name is on the list below. Keyword lists are a known limitation (see README).
+ai_purpose_patterns:
+  - '\bai\b'
+  - 'artificial intelligence'
+  - 'machine learning'
+  - '\bml\b'
+  - '\bllms?\b'
+  - 'large language'
+  - 'generative'
+  - '\bmodels?\b'
+  - 'inference'
+  - 'speech[- ]to[- ]text'
+  - 'speech recognition'
+  - 'transcription'
+  - 'summari[sz]ation'
+known_model_providers:
+  - OpenAI
+  - Anthropic
+  - Google Gemini
+  - Azure OpenAI
+  - Amazon Bedrock
+  - Cohere
+  - Mistral
+  - Meta Llama
+  # fictional providers used in this repository's scenario
+  - Arcadia Models
+  - Quillmind
+  - Tessellate AI
+
+# Words that make a changed sentence in a vendor's terms an "AI wording" change.
+ai_terms:
+  - '\bai\b'
+  - 'artificial intelligence'
+  - 'machine learning'
+  - '\bmodels?\b'
+  - '\bllms?\b'
+  - 'generative'
+  - '\btrain(s|ed|ing)?\b'
+  - 'automated decision'
+# A wording change is raised to medium for a Tier 1 vendor when a new sentence mentions
+# both your data and training or improving models.
+customer_data_terms: ['\bcustomers?\b', '\bclients?\b', '\byour (data|content|information|code|messages|files)\b']
+improvement_terms: ['\btrain', '\bimprov', '\bmodels?\b', 'fine[- ]tun']

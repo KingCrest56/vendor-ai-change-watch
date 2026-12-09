@@ -1,0 +1,303 @@
+note: Written by hand, alongside the rules, before running them. The business owner always decides; 'consult' lists
+  who must also sign a high-severity decision.
+window:
+  start: 2026-10-05
+  end: 2027-10-31
+planted:
+- vendor: V-01
+  date: 2026-11-16
+  rule: AIW-01
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-01
+  date: 2026-11-16
+  rule: AIW-09
+  severity: low
+  consult: []
+- vendor: V-07
+  date: 2026-11-30
+  rule: AIW-03
+  severity: medium
+  consult:
+  - privacy
+- vendor: V-13
+  date: 2026-12-07
+  rule: AIW-09
+  severity: medium
+  consult: []
+- vendor: V-04
+  date: 2027-01-11
+  rule: AIW-02
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-02
+  date: 2027-01-18
+  rule: AIW-01
+  severity: high
+  consult: []
+- vendor: V-08
+  date: 2027-02-01
+  rule: AIW-03
+  severity: high
+  consult:
+  - privacy
+- vendor: V-08
+  date: 2027-02-01
+  rule: AIW-08
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-05
+  date: 2027-02-08
+  rule: AIW-01
+  severity: medium
+  consult:
+  - privacy
+- vendor: V-05
+  date: 2027-02-08
+  rule: AIW-07
+  severity: medium
+  consult:
+  - procurement
+- vendor: V-09
+  date: 2027-02-22
+  rule: AIW-03
+  severity: medium
+  consult:
+  - privacy
+- vendor: V-06
+  date: 2027-03-01
+  rule: AIW-04
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-10
+  date: 2027-03-08
+  rule: AIW-09
+  severity: medium
+  consult:
+  - privacy
+- vendor: V-15
+  date: 2027-03-22
+  rule: AIW-02
+  severity: low
+  consult:
+  - privacy
+- vendor: V-03
+  date: 2027-03-29
+  rule: AIW-05
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-12
+  date: 2027-04-12
+  rule: AIW-03
+  severity: low
+  consult:
+  - privacy
+- vendor: V-02
+  date: 2027-04-19
+  rule: AIW-06
+  severity: high
+  consult:
+  - tprm
+- vendor: V-01
+  date: 2027-05-03
+  rule: AIW-08
+  severity: medium
+  consult:
+  - privacy
+- vendor: V-13
+  date: 2027-05-10
+  rule: AIW-02
+  severity: high
+  consult:
+  - procurement
+- vendor: V-08
+  date: 2027-05-24
+  rule: AIW-01
+  severity: high
+  consult:
+  - privacy
+- vendor: V-11
+  date: 2027-05-31
+  rule: AIW-03
+  severity: low
+  consult: []
+- vendor: V-11
+  date: 2027-05-31
+  rule: AIW-08
+  severity: medium
+  consult:
+  - procurement
+- vendor: V-04
+  date: 2027-06-07
+  rule: AIW-06
+  severity: medium
+  consult:
+  - tprm
+- vendor: V-05
+  date: 2027-06-21
+  rule: AIW-04
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-14
+  date: 2027-06-28
+  rule: AIW-02
+  severity: medium
+  consult: []
+- vendor: V-15
+  date: 2027-07-05
+  rule: AIW-01
+  severity: medium
+  consult:
+  - privacy
+  - procurement
+- vendor: V-03
+  date: 2027-07-12
+  rule: AIW-03
+  severity: high
+  consult:
+  - privacy
+- vendor: V-03
+  date: 2027-07-12
+  rule: AIW-08
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-06
+  date: 2027-07-26
+  rule: AIW-03
+  severity: medium
+  consult:
+  - privacy
+- vendor: V-12
+  date: 2027-08-02
+  rule: AIW-05
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-04
+  date: 2027-08-16
+  rule: AIW-08
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-07
+  date: 2027-08-23
+  rule: AIW-02
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-09
+  date: 2027-08-30
+  rule: AIW-01
+  severity: medium
+  consult:
+  - privacy
+- vendor: V-09
+  date: 2027-08-30
+  rule: AIW-07
+  severity: medium
+  consult:
+  - procurement
+- vendor: V-08
+  date: 2027-09-13
+  rule: AIW-04
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-10
+  date: 2027-09-20
+  rule: AIW-03
+  severity: high
+  consult:
+  - privacy
+- vendor: V-15
+  date: 2027-10-04
+  rule: AIW-09
+  severity: medium
+  consult:
+  - privacy
+- vendor: V-03
+  date: 2027-10-18
+  rule: AIW-02
+  severity: high
+  consult:
+  - privacy
+  - procurement
+- vendor: V-06
+  date: 2027-09-29
+  rule: AIW-06
+  severity: medium
+  consult:
+  - tprm
+- vendor: V-14
+  date: 2027-09-29
+  rule: AIW-06
+  severity: low
+  consult:
+  - tprm
+harmless:
+- vendor: V-03
+  date: 2026-12-07
+  allow: []
+- vendor: V-10
+  date: 2027-01-04
+  allow:
+  - AIW-09 low
+- vendor: V-11
+  date: 2027-01-25
+  allow: []
+- vendor: V-12
+  date: 2027-02-15
+  allow: []
+- vendor: V-14
+  date: 2027-03-15
+  allow:
+  - AIW-09 low
+- vendor: V-04
+  date: 2027-04-05
+  allow: []
+- vendor: V-07
+  date: 2027-04-26
+  allow: []
+- vendor: V-04
+  date: 2027-04-26
+  allow: []
+- vendor: V-06
+  date: 2027-05-17
+  allow: []
+- vendor: V-09
+  date: 2027-06-14
+  allow: []
+- vendor: V-01
+  date: 2027-07-19
+  allow: []
+- vendor: V-02
+  date: 2027-08-09
+  allow:
+  - AIW-09 low
+- vendor: V-13
+  date: 2027-09-06
+  allow: []
+- vendor: V-05
+  date: 2027-09-27
+  allow: []
+- vendor: V-11
+  date: 2027-10-11
+  allow: []

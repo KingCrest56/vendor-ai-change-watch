@@ -1,0 +1,10 @@
+change: V-13-2027-05-10-AIW-02
+outcome: renegotiate
+decided_by: dir-engineering
+co_signed_by:
+- procurement
+date: 2027-05-14
+expires: 2027-09-30
+evidence:
+- CHG-4145
+rationale: Training on our data breaches the contract; Procurement is negotiating an exclusion.

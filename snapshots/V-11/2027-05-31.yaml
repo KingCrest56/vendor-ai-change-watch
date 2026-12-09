@@ -1,0 +1,40 @@
+vendor: V-11
+captured: 2027-05-31
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Northwind Cloud
+  purpose: Hosting
+  location: Canada
+  effective: 2024-01-01
+- name: Mailstream
+  purpose: Email delivery
+  location: United States
+  effective: 2024-01-01
+- name: Pixelpost
+  purpose: Image hosting and delivery
+  location: European Union
+  effective: 2027-02-24
+ai_features:
+- name: Magic layout
+  default: 'on'
+  customer_content: true
+  model_provider: Quillmind
+terms:
+  ai_training: never
+  retention_days: 180
+  locations:
+  - Canada
+assurance:
+  soc2_period_end: 2026-08-31
+  soc2_opinion: unqualified
+  carved_out:
+  - Northwind Cloud
+text:
+  terms: We do not use customer data to train AI models. We retain customer content for 180 days. We process customer
+    data in Canada.
+  subprocessors: 'Northwind Cloud: Hosting, Canada, effective 2024-01-01. Mailstream: Email delivery, United States,
+    effective 2024-01-01. Pixelpost: Image hosting and delivery, European Union, effective 2027-02-24.'
+  ai_features: Magic layout is on by default and uses your content. Magic layout runs on Quillmind.
+  assurance: 'Our latest SOC 2 Type II report covers the period ending 2026-08-31, with an unqualified opinion.
+    These subservice organizations are carved out of the report: Northwind Cloud.'
+  ai_faq: Administrators choose which AI features are switched on. AI-powered features are labelled in the product.

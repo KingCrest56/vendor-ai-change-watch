@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vendorwatch"
+version = "0.1.0"
+description = "Catches AI changes in vendors you already approved and routes each one to a named person to decide."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Frank Akah" }]
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+vendorwatch = "vendorwatch.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vendorwatch*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
