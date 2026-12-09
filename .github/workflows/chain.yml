@@ -38,7 +38,7 @@ jobs:
             git -C chain checkout -q --orphan decision-chain
             git -C chain rm -rqf .
           fi
-          vendorwatch chain append --chain chain/chain.txt --decisions decisions
+          vendorwatch --decisions decisions chain append --chain chain/chain.txt
           printf '# Decision chain\n\nAppend-only. One line per signed decision: link hash, file hash, file name. Written by the Decision chain workflow; never edit by hand.\n' > chain/README.md
           git -C chain add chain.txt README.md
           git -C chain commit -qm "Chain decisions as of ${GITHUB_SHA::7}" || exit 0
