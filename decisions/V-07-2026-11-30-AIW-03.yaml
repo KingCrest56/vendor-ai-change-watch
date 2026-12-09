@@ -1,0 +1,11 @@
+# Fill in every REPLACE-WITH- value, then merge. The decision check refuses placeholders.
+change: V-07-2026-11-30-AIW-03
+outcome: REPLACE-WITH-accept|turn_off|renegotiate|object|exit
+decided_by: dir-it
+co_signed_by:
+- privacy
+date: REPLACE-WITH-YYYY-MM-DD
+expires: REPLACE-WITH-YYYY-MM-DD (at most 12 months, and not after renewal 2027-08-31)
+evidence:
+- REPLACE-WITH-ticket ID like CHG-1234 or an https link
+rationale: REPLACE-WITH-why, in a sentence or two
