@@ -50,10 +50,35 @@ def _any(patterns, text: str) -> bool:
     return any(re.search(p, text, re.I) for p in patterns)
 
 
+def canon_name(name: str, policy: Policy) -> str:
+    """A company name compared without case, punctuation or a legal suffix: "Cohere Inc." is "cohere"."""
+    words = re.sub(r"[^\w\s]", " ", name.lower()).split()
+    while len(words) > 1 and words[-1] in policy.legal_suffixes:
+        words.pop()
+    return " ".join(words)
+
+
 def is_ai_provider(name: str, purpose: str, policy: Policy) -> bool:
-    if any(name.strip().lower() == p.lower() for p in policy.known_model_providers):
+    known = {canon_name(p, policy) for p in policy.known_model_providers}
+    if canon_name(name, policy) in known:
         return True
     return _any(policy.ai_purpose_patterns, purpose)
+
+
+def canon_loc(loc: str, policy: Policy) -> str:
+    """A location under one name: "USA" is "United States"."""
+    aliases = {k.lower(): v for k, v in (policy.location_aliases or {}).items()}
+    return aliases.get(loc.strip().lower(), loc.strip())
+
+
+def allowed_loc(loc: str, allowed, policy: Policy) -> bool:
+    """True if the contract allows the location, directly or through a group such as the European Union."""
+    where = canon_loc(loc, policy)
+    names = {canon_loc(a, policy) for a in allowed}
+    if where in names:
+        return True
+    groups = policy.location_groups or {}
+    return any(where in groups.get(g, ()) for g in names)
 
 
 def exposure(vendor: Vendor, policy: Policy) -> str:
@@ -111,8 +136,13 @@ def _route(vendor: Vendor, policy: Policy, *, privacy: bool, procurement: bool =
             "apply": vendor.technical_owner if apply else None}
 
 
-def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy) -> list[Finding]:
-    """Findings for one vendor between two consecutive snapshots."""
+def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy,
+           first_seen: dict | None = None) -> list[Finding]:
+    """Findings for one vendor between two consecutive snapshots.
+
+    first_seen maps an AI subprocessor's name to the capture that first listed it as AI, so an
+    effective date pulled forward later is measured from when you first had notice.
+    """
     found: list[Finding] = []
     exp = exposure(vendor, policy)
     c = vendor.contract
@@ -124,33 +154,54 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy) -> lis
                              quotes=quotes, why=why, decide=route["decide"], consult=route["consult"],
                              apply=route["apply"], contract=contract or [], objection_deadline=deadline))
 
-    # AIW-01 and AIW-07: new AI subprocessors, and whether the notice met the contract
-    old_names = {s.name.lower() for s in prev.subprocessors}
-    new_names = {s.name.lower() for s in new.subprocessors}
-    for sp in new.subprocessors:
-        if sp.name.lower() in old_names or not is_ai_provider(sp.name, sp.purpose, policy):
-            continue
-        notes, deadline = [], None
-        outside = sp.location not in c.allowed_locations
-        if outside:
-            notes.append(f"{sp.name} processes data in {place(sp.location)}, which the contract does not allow.")
-        if c.right_to_object:
-            deadline = max(sp.effective, when + dt.timedelta(days=c.notice_days))
-            notes.append(f"The contract gives a right to object; object by {deadline.isoformat()}.")
-        line = f"Subprocessor added: {sp.name} ({sp.purpose}, {sp.location}), effective {sp.effective.isoformat()}"
-        add("AIW-01", exp, sp.name, "not listed", line,
-            "A model provider that was never assessed now receives your data.",
-            quote(new, sp.name) or [line],
-            _route(vendor, policy, privacy=True, procurement=outside), notes, deadline)
-        notice = (sp.effective - when).days
+    # AIW-01 and AIW-07: AI subprocessors that are new, or newly described as AI, and the notice given.
+    # Names are compared without legal suffixes, so "Cohere" and "Cohere Inc." are one company.
+    old_subs = {canon_name(x.name, policy): x for x in prev.subprocessors}
+    first_seen = first_seen or {}
+
+    def short_notice(sp, seen, deadline, line, before=None):
+        notice = (sp.effective - seen).days
         if notice < c.notice_days:
-            add("AIW-07", "medium", sp.name, f"contract requires {c.notice_days} days' notice",
+            add("AIW-07", "medium", sp.name, before or f"contract requires {c.notice_days} days' notice",
                 f"{max(notice, 0)} days between first seen and effective date",
                 "Short notice cuts the time you have to assess or object.",
                 quote(new, sp.name) or [line],
                 _route(vendor, policy, privacy=False, procurement=True),
                 [f"Contract notice period: {c.notice_days} days; notice seen: {max(notice, 0)} days."],
                 deadline)
+
+    for sp in new.subprocessors:
+        if not is_ai_provider(sp.name, sp.purpose, policy):
+            continue
+        key = canon_name(sp.name, policy)
+        old = old_subs.get(key)
+        line = f"Subprocessor added: {sp.name} ({sp.purpose}, {sp.location}), effective {sp.effective.isoformat()}"
+        if old is not None and is_ai_provider(old.name, old.purpose, policy):
+            # Already an AI provider: only an effective date pulled forward can matter (AIW-07).
+            seen = first_seen.get(key, prev.captured)
+            if sp.effective < old.effective and (old.effective - seen).days >= c.notice_days:
+                deadline = max(sp.effective, seen + dt.timedelta(days=c.notice_days)) if c.right_to_object else None
+                short_notice(sp, seen, deadline, f"{sp.name} effective date moved from "
+                             f"{old.effective.isoformat()} to {sp.effective.isoformat()}",
+                             before=f"effective {old.effective.isoformat()}, first seen {seen.isoformat()}")
+            continue
+        notes, deadline = [], None
+        outside = not allowed_loc(sp.location, c.allowed_locations, policy)
+        if outside:
+            notes.append(f"{sp.name} processes data in {place(sp.location)}, which the contract does not allow.")
+        if c.right_to_object:
+            deadline = max(sp.effective, when + dt.timedelta(days=c.notice_days))
+            notes.append(f"The contract gives a right to object; object by {deadline.isoformat()}.")
+        if old is None:
+            before, why = "not listed", "A model provider that was never assessed now receives your data."
+        else:
+            before = f"listed for {old.purpose}"
+            line = f"Subprocessor re-described: {sp.name} now does {sp.purpose}, effective {sp.effective.isoformat()}"
+            why = "A subprocessor you approved for something else now uses AI on your data."
+        add("AIW-01", exp, sp.name, before, line, why,
+            quote(new, sp.name) or [line],
+            _route(vendor, policy, privacy=True, procurement=outside), notes, deadline)
+        short_notice(sp, when, deadline, line)
 
     # AIW-02: training terms
     order = policy.training_order
@@ -172,7 +223,8 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy) -> lis
             _route(vendor, policy, privacy=True, procurement=breach, apply=new.training == "opt_out"), notes)
 
     # AIW-03 and AIW-08: AI features
-    subs = {s.name.lower() for s in new.subprocessors}
+    subs = {canon_name(x.name, policy) for x in new.subprocessors}
+    old_subs_c = {canon_name(x.name, policy) for x in prev.subprocessors}
     old_feats = {f.name.lower(): f for f in prev.features}
     for f in new.features:
         old = old_feats.get(f.name.lower())
@@ -193,10 +245,11 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy) -> lis
                     "An AI feature now processes your content by default.",
                     quote(new, f.name) or [f"{f.name} is now on by default"],
                     _route(vendor, policy, privacy=True, apply=True))
-        provider_changed = old is not None and old.model_provider.lower() != f.model_provider.lower()
-        undisclosed = f.model_provider.lower() != "in-house" and f.model_provider.lower() not in subs
+        provider_changed = old is not None and \
+            canon_name(old.model_provider, policy) != canon_name(f.model_provider, policy)
+        undisclosed = f.model_provider.lower() != "in-house" and canon_name(f.model_provider, policy) not in subs
         was_undisclosed = old is not None and old.model_provider.lower() != "in-house" and \
-            old.model_provider.lower() not in {s.name.lower() for s in prev.subprocessors}
+            canon_name(old.model_provider, policy) not in old_subs_c
         if provider_changed or (undisclosed and not was_undisclosed):
             if undisclosed:
                 sev = "high" if set(vendor.data) & set(policy.sensitive_data) and vendor.tier <= 2 else "medium"
@@ -219,8 +272,9 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy) -> lis
             _route(vendor, policy, privacy=True, procurement=breach), notes)
 
     # AIW-05: locations
+    before_locs = {canon_loc(x, policy) for x in prev.locations}
     for loc in new.locations:
-        if loc in prev.locations or loc in c.allowed_locations:
+        if canon_loc(loc, policy) in before_locs or allowed_loc(loc, c.allowed_locations, policy):
             continue
         sev = "high" if set(vendor.data) & set(policy.sensitive_data) else "medium"
         add("AIW-05", sev, loc, ", ".join(prev.locations), ", ".join(new.locations),
@@ -235,27 +289,36 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy) -> lis
             "The auditor found that controls did not operate as described.",
             quote(new, "qualified") or ["SOC 2 opinion: qualified"],
             _route(vendor, policy, privacy=False, tprm=True))
-    ai_subs = {s.name.lower() for s in new.subprocessors if is_ai_provider(s.name, s.purpose, policy)}
+    ai_subs = {canon_name(x.name, policy) for x in new.subprocessors if is_ai_provider(x.name, x.purpose, policy)}
+    old_carved = {canon_name(x, policy) for x in prev.carved_out}
     for name in new.carved_out:
-        if name.lower() in ai_subs and name not in prev.carved_out:
+        if canon_name(name, policy) in ai_subs and canon_name(name, policy) not in old_carved:
             add("AIW-06", "medium", name, "covered or not listed", f"{name} carved out of the SOC 2 report",
                 "The SOC 2 report leaves out the AI provider, so no auditor has tested it for you.",
                 quote(new, "carve") or [f"Carved out of SOC 2: {name}"],
                 _route(vendor, policy, privacy=False, tprm=True))
 
     # AIW-09: AI wording changed that no structured change explains
-    explained = _explained(prev, new)
+    words, tokens, reduced = _explained(prev, new, policy)
     added = []
     for section in sorted(new.text):
-        before = {_norm(s) for s in sentences(prev.text.get(section, ""))}
-        for s in sentences(new.text[section]):
-            if _norm(s) in before or not _any(policy.ai_terms, s):
+        before = {_norm(x) for x in sentences(prev.text.get(section, ""))}
+        for sent in sentences(new.text[section]):
+            if _norm(sent) in before or not _any(policy.ai_terms, sent):
                 continue
-            if any(e in s.lower() for e in explained):
+            low = sent.lower()
+            if any(w in low for w in words):
                 continue
-            added.append(s)
+            strong = _strong(sent, policy)
+            # A sentence about your data and training is explained only by a structured change it names.
+            if not strong and tokens & set(re.findall(r"[a-z][a-z-]+", low)):
+                continue
+            if not strong and reduced and _any(policy.reduction_terms, sent) and \
+                    not _any(policy.condition_terms, sent):
+                continue
+            added.append(sent)
     if added:
-        strong = any(_any(policy.customer_data_terms, s) and _any(policy.improvement_terms, s) for s in added)
+        strong = any(_strong(x, policy) for x in added)
         sev = "medium" if strong and exp in ("high", "medium") else "low"
         add("AIW-09", sev, "AI wording", "earlier wording", f"{len(added)} new or changed sentence(s) about AI",
             "The vendor's own words about AI changed with no matching change in its terms; a person should read them.",
@@ -263,42 +326,89 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy) -> lis
     return found
 
 
-def _explained(prev: Snapshot, new: Snapshot) -> set[str]:
-    """Words that a structured change already accounts for, so the wording rule skips them."""
+def _strong(sentence: str, policy: Policy) -> bool:
+    """The sentence says the vendor may use your data to train or improve models."""
+    return _any(policy.customer_data_terms, sentence) and _any(policy.improvement_terms, sentence)
+
+
+GENERIC = {"data", "content", "model", "models", "assistant", "feature", "features", "service", "services",
+           "customer", "customers", "client", "clients", "smart", "search", "insights", "summary", "summaries",
+           "support", "platform", "cloud", "systems", "labs", "analytics", "your", "with", "from", "and", "for"}
+
+
+def _explained(prev: Snapshot, new: Snapshot, policy: Policy) -> tuple[set[str], set[str], bool]:
+    """What structured changes in this capture already account for, so the wording rule skips them.
+
+    Returns the full names and words that explain a sentence, the shorter name words that explain a
+    sentence which is not about training on your data, and whether the capture reduced AI use.
+    """
     words: set[str] = set()
-    old_s = {s.name.lower(): s for s in prev.subprocessors}
-    new_s = {s.name.lower(): s for s in new.subprocessors}
-    words |= {n for n in old_s.keys() ^ new_s.keys()}
-    words |= {n for n in old_s.keys() & new_s.keys() if old_s[n] != new_s[n]}
+    old_s = {canon_name(x.name, policy): x for x in prev.subprocessors}
+    new_s = {canon_name(x.name, policy): x for x in new.subprocessors}
+    changed_s = (old_s.keys() ^ new_s.keys()) | {n for n in old_s.keys() & new_s.keys() if old_s[n] != new_s[n]}
+    for n in changed_s:
+        for x in (old_s.get(n), new_s.get(n)):
+            if x:
+                words |= {x.name.lower(), n}
     old_f = {f.name.lower(): f for f in prev.features}
     new_f = {f.name.lower(): f for f in new.features}
+    changed_f = set()
     for n in old_f.keys() | new_f.keys():
         a, b = old_f.get(n), new_f.get(n)
         if a != b:
+            changed_f.add(n)
             words.add(n)
             words |= {x.model_provider.lower() for x in (a, b) if x}
     if prev.training != new.training:
-        words.add("train")
+        words |= {"train", "improv", "fine-tun", "fine tun"}
     if prev.retention_days != new.retention_days:
         words |= {"retain", "retention"}
-    words |= {loc.lower() for loc in set(prev.locations) ^ set(new.locations)}
-    words |= {c.lower() for c in set(prev.carved_out) ^ set(new.carved_out)}
+    words |= {canon_loc(x, policy).lower() for x in
+              {canon_loc(y, policy) for y in prev.locations} ^ {canon_loc(y, policy) for y in new.locations}}
+    words |= {x.lower() for x in set(prev.carved_out) ^ set(new.carved_out)}
     if (prev.soc2_period_end, prev.soc2_opinion) != (new.soc2_period_end, new.soc2_opinion):
         words.add("soc 2")
     words.discard("in-house")
-    return {w for w in words if w}
+    tokens = {t for n in changed_f | changed_s for t in re.findall(r"[a-z][a-z-]+", n)
+              if len(t) >= 5 and t not in GENERIC}
+    order = policy.training_order
+    ai_gone = any(is_ai_provider(x.name, x.purpose, policy) for k, x in old_s.items() if k not in new_s)
+    feat_gone = any(n not in new_f for n in old_f) or any(
+        old_f[n].default == "on" and new_f[n].default == "off" for n in old_f.keys() & new_f.keys())
+    reduced = ai_gone or feat_gone or order.index(new.training) < order.index(prev.training)
+    return {w for w in words if w}, tokens, reduced
+
+
+def assurance_lapses(vendor: Vendor, history: list[Snapshot], as_of: dt.date, policy: Policy) -> list[Finding]:
+    """Time-based check over the whole history: a SOC 2 report went stale before a newer one arrived.
+
+    A report is stale the day after it turns assurance_max_age_days old. Each report can lapse once.
+    """
+    out = []
+    seen_max = None
+    for i, snap in enumerate(history):
+        end = snap.soc2_period_end
+        if seen_max is not None and end <= seen_max:
+            continue
+        seen_max = end
+        lapse = end + dt.timedelta(days=policy.assurance_max_age_days + 1)
+        renewed = next((s.captured for s in history[i + 1:] if s.soc2_period_end > end), None)
+        if lapse > as_of or (renewed is not None and renewed <= lapse):
+            continue
+        detected = max(lapse, snap.captured)
+        sev = "high" if vendor.tier == 1 else ("medium" if vendor.tier == 2 else "low")
+        route = _route(vendor, policy, privacy=False, tprm=True)
+        after = f"no newer report by {lapse.isoformat()}" if renewed is None else \
+            f"no newer report until {renewed.isoformat()}"
+        out.append(Finding(vendor=vendor.id, rule="AIW-06", detected=detected, severity=sev, subject="SOC 2 lapsed",
+                           title=RULES["AIW-06"], before=f"period ended {end.isoformat()}", after=after,
+                           quotes=[f"SOC 2 period end: {end.isoformat()}"],
+                           why="The newest assurance report is more than 15 months old.",
+                           decide=route["decide"], consult=route["consult"], apply=None))
+    return out
 
 
 def assurance_lapse(vendor: Vendor, snap: Snapshot, as_of: dt.date, policy: Policy) -> Finding | None:
-    """A time-based check: the latest SOC 2 report is too old to rely on."""
-    lapse = snap.soc2_period_end + dt.timedelta(days=policy.assurance_max_age_days + 1)
-    if as_of < lapse:
-        return None
-    sev = "high" if vendor.tier == 1 else ("medium" if vendor.tier == 2 else "low")
-    route = _route(vendor, policy, privacy=False, tprm=True)
-    return Finding(vendor=vendor.id, rule="AIW-06", detected=lapse, severity=sev, subject="SOC 2 lapsed",
-                   title=RULES["AIW-06"], before=f"period ended {snap.soc2_period_end.isoformat()}",
-                   after=f"no newer report by {lapse.isoformat()}",
-                   quotes=[f"Latest SOC 2 period end: {snap.soc2_period_end.isoformat()}"],
-                   why="The newest assurance report is more than 15 months old.",
-                   decide=route["decide"], consult=route["consult"], apply=None)
+    """The lapse of one snapshot's report, kept for callers that only have the latest capture."""
+    found = assurance_lapses(vendor, [snap], as_of, policy)
+    return found[0] if found else None

@@ -1,0 +1,41 @@
+vendor: V-03
+captured: 2027-01-04
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Northfold Data Centres
+  purpose: Hosting
+  location: Canada
+  effective: 2023-04-01
+- name: Clearpost
+  purpose: Email delivery
+  location: Canada
+  effective: 2023-04-01
+- name: Halcyon Labs
+  purpose: Benefits document drafting with generative models
+  location: Canada
+  effective: 2025-06-01
+ai_features:
+- name: Policy helper
+  default: 'off'
+  customer_content: true
+  model_provider: Halcyon Labs
+terms:
+  ai_training: never
+  retention_days: 2190
+  locations:
+  - Canada
+assurance:
+  soc2_period_end: 2026-12-31
+  soc2_opinion: unqualified
+  carved_out:
+  - Northfold Data Centres
+text:
+  terms: We do not use employee data to train AI models. We retain employee records for 2190 days after employment
+    ends. We process customer data in Canada.
+  subprocessors: 'Northfold Data Centres: Hosting, Canada, effective 2023-04-01. Clearpost: Email delivery, Canada,
+    effective 2023-04-01. Halcyon Labs: Benefits document drafting with generative models, Canada, effective 2025-06-01.'
+  ai_features: Policy helper is off by default and uses your content. Policy helper runs on models from Halcyon
+    Labs.
+  assurance: 'Our latest SOC 2 Type II report covers the period ending 2026-12-31, with an unqualified opinion.
+    These subservice organizations are carved out of the report: Northfold Data Centres.'
+  ai_faq: AI features stay off unless your administrator switches them on.

@@ -1,0 +1,46 @@
+vendor: V-07
+captured: 2027-10-11
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Northgate Compute
+  purpose: Hosting
+  location: Canada
+  effective: 2023-01-10
+- name: Beepline
+  purpose: SMS and voice paging
+  location: United States
+  effective: 2023-01-10
+- name: Deepgram, Inc.
+  purpose: Turning voicemail pages into searchable text
+  location: United States
+  effective: 2027-04-30
+- name: Signalpath Backup SMS
+  purpose: Backup SMS delivery for pages
+  location: United States
+  effective: 2027-10-11
+ai_features:
+- name: Incident digest
+  default: 'off'
+  customer_content: true
+  model_provider: in-house
+terms:
+  ai_training: never
+  retention_days: 90
+  locations:
+  - Canada
+  - United States
+assurance:
+  soc2_period_end: 2027-06-30
+  soc2_opinion: unqualified
+  carved_out:
+  - Northgate Compute
+text:
+  terms: We do not use your incident data to train AI models. We keep incident timelines for 90 days. We process
+    customer data in Canada and the United States.
+  subprocessors: 'Northgate Compute: Hosting, Canada, effective 2023-01-10. Beepline: SMS and voice paging, United
+    States, effective 2023-01-10. Deepgram, Inc.: Turning voicemail pages into searchable text, United States, effective
+    2027-04-30. Signalpath Backup SMS: Backup SMS delivery for pages, United States, effective 2027-10-11.'
+  ai_features: Incident digest is off by default and uses your content. Incident digest runs on our own models.
+  assurance: 'Our latest SOC 2 Type II report covers the period ending 2027-06-30, with an unqualified opinion.
+    These subservice organizations are carved out of the report: Northgate Compute.'
+  ai_faq: Incident digest output is labelled as AI-generated.

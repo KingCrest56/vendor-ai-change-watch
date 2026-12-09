@@ -6,7 +6,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from .decisions import Decision, check
-from .rules import ORDER, Finding, assurance_lapse, detect
+from .rules import ORDER, Finding, assurance_lapses, canon_name, detect, is_ai_provider
 
 
 def findings(vendors, snaps, policy, as_of: dt.date) -> list[Finding]:
@@ -14,12 +14,18 @@ def findings(vendors, snaps, policy, as_of: dt.date) -> list[Finding]:
     out: list[Finding] = []
     for vid in sorted(vendors):
         history = [s for s in snaps.get(vid, []) if s.captured <= as_of]
-        for prev, new in zip(history, history[1:]):
-            out.extend(detect(vendors[vid], prev, new, policy))
-        if history:
-            lapse = assurance_lapse(vendors[vid], history[-1], as_of, policy)
-            if lapse:
-                out.append(lapse)
+        first_seen: dict = {}
+        for i, snap in enumerate(history):
+            if i:
+                out.extend(detect(vendors[vid], history[i - 1], snap, policy, first_seen))
+            listed = {canon_name(x.name, policy): x for x in snap.subprocessors}
+            for name in list(first_seen):
+                if name not in listed:
+                    del first_seen[name]   # removed: if it comes back, its notice starts again
+            for name, x in listed.items():
+                if is_ai_provider(x.name, x.purpose, policy):
+                    first_seen.setdefault(name, snap.captured)
+        out.extend(assurance_lapses(vendors[vid], history, as_of, policy))
     counts: dict[str, int] = defaultdict(int)
     for f in sorted(out, key=lambda f: (f.vendor, f.detected, f.rule, f.subject.lower())):
         base = f"{f.vendor}-{f.detected.isoformat()}-{f.rule}"

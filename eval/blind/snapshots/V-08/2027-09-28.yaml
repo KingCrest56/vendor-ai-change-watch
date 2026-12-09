@@ -1,0 +1,41 @@
+vendor: V-08
+captured: 2027-09-28
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Cloudmere
+  purpose: Hosting
+  location: Canada
+  effective: 2024-06-01
+- name: Postbox Relay
+  purpose: Email delivery
+  location: United States
+  effective: 2024-06-01
+ai_features:
+- name: Course recommendations
+  default: 'on'
+  customer_content: false
+  model_provider: in-house
+terms:
+  ai_training: always
+  retention_days: 365
+  locations:
+  - Canada
+  - United States
+assurance:
+  soc2_period_end: 2026-06-30
+  soc2_opinion: unqualified
+  carved_out: []
+text:
+  terms: We use learner activity and your employees' course responses to train our recommendation models. We keep
+    learner records for 365 days after an account is closed. We process customer data in Canada and the United States.
+  subprocessors: 'Cloudmere: Hosting, Canada, effective 2024-06-01. Postbox Relay: Email delivery, United States,
+    effective 2024-06-01.'
+  ai_features: Course recommendations is on by default and does not use your content. Course recommendations runs
+    on our own models.
+  assurance: Our latest SOC 2 Type II report covers the period ending 2026-06-30, with an unqualified opinion. No
+    subservice organizations are carved out of the report.
+  ai_faq: Course recommendations are based on course popularity, not on your employees' data. Quiz answers and your
+    employees' messages to course tutors may be used to improve our language models.
+  catalogue: Our course catalogue now includes AI literacy courses for your employees.
+  security: All Lanyard staff complete annual privacy training.
+  support: Support hours are now 8am to 8pm Eastern, Monday to Friday.

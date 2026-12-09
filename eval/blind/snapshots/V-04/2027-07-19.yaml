@@ -1,0 +1,37 @@
+vendor: V-04
+captured: 2027-07-19
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Cirrus Stack
+  purpose: Hosting
+  location: USA
+  effective: 2023-09-01
+- name: Pagewire
+  purpose: SMS and email notifications
+  location: Canada
+  effective: 2023-09-01
+ai_features:
+- name: Reply suggestions
+  default: 'off'
+  customer_content: true
+  model_provider: in-house
+terms:
+  ai_training: opt_out
+  retention_days: 180
+  locations:
+  - Canada
+  - USA
+assurance:
+  soc2_period_end: 2026-12-31
+  soc2_opinion: unqualified
+  carved_out:
+  - Cirrus Stack
+text:
+  terms: Starting 2027-04-15, we may use customer conversations to improve our models unless an administrator opts
+    out in Settings. We keep closed tickets for 180 days. We process customer data in Canada and the USA.
+  subprocessors: 'Cirrus Stack: Hosting, USA, effective 2023-09-01. Pagewire: SMS and email notifications, Canada,
+    effective 2023-09-01.'
+  ai_features: Reply suggestions is off by default and uses your content. Reply suggestions runs on our own models.
+  assurance: 'Our latest SOC 2 Type II report covers the period ending 2026-12-31, with an unqualified opinion.
+    These subservice organizations are carved out of the report: Cirrus Stack.'
+  ai_faq: Reply suggestions drafts answers that your agents review before sending.

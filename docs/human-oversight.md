@@ -10,7 +10,7 @@
 | 4. Decide | The vendor's business owner, plus co-signers for high severity | Accept, turn off, renegotiate, object or exit, recorded as a pull request | The decision check refuses a wrong signer, a missing co-signature, missing proof, a placeholder, a future date, an objection after the deadline or a decision that outlives the contract renewal |
 | 5. Approve the record | A code owner | Reviews and merges the decision | Branch protection: the check must pass and a code owner must approve |
 | 6. Keep it | The decision chain | Appends a hash of each merged decision to an append-only chain | Editing or deleting a signed decision, or the chain, is detected on every later pull request |
-| 7. Escalate | The monthly report | Rules raise decisions for executives: high changes 7+ days past due, objection deadlines within 7 days, Tier 1 vendors that may train on your data | Built only from the watch; nothing is typed by hand |
+| 7. Escalate | The monthly report | Rules raise decisions for executives: high changes past due, objection deadlines missed this month or due within 14 days, Tier 1 vendors that may train on your data with no decision | Built only from the watch; nothing is typed by hand |
 | 8. Reopen | The contract renewal | A decision cannot outlive the vendor's renewal date; the renewal reopens it | The decision check refuses a longer expiry |
 
 ## What the tool never does

@@ -1,0 +1,210 @@
+organization: Borealis Mutual (fictional)
+note: Fictional vendors and contracts for a blind test set. Tier 1 holds client or employee data for a critical process.
+vendors:
+- id: V-01
+  name: Quillstone Notes
+  service: Advisor call and meeting notes
+  tier: 1
+  data:
+  - client_personal
+  - confidential
+  processes:
+  - Client advice calls
+  - Advice records
+  owners:
+    business: dir-client-services
+    technical: collab-platform
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 90
+    allowed_locations:
+    - Canada
+    renewal: 2028-03-31
+- id: V-02
+  name: Pennyworth Ledger
+  service: Accounts payable and invoice processing
+  tier: 1
+  data:
+  - confidential
+  processes:
+  - Supplier payments
+  - Month-end close
+  owners:
+    business: dir-finance-ops
+    technical: finance-systems
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2028-02-29
+- id: V-03
+  name: Kestrel People
+  service: HR, benefits and leave administration
+  tier: 1
+  data:
+  - employee_personal
+  - health
+  processes:
+  - Benefits enrolment
+  - Disability leave
+  owners:
+    business: vp-people
+    technical: hr-systems
+  contract:
+    subprocessor_notice_days: 45
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 2555
+    allowed_locations:
+    - Canada
+    renewal: 2028-06-30
+- id: V-04
+  name: Orbitline Support
+  service: Client support ticketing
+  tier: 2
+  data:
+  - client_personal
+  processes:
+  - Client support
+  owners:
+    business: dir-sales-ops
+    technical: crm-platform
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: false
+    ai_training_on_our_data: opt_in_only
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2028-04-30
+- id: V-05
+  name: Gridforge Code
+  service: Code hosting and CI
+  tier: 2
+  data:
+  - confidential
+  processes:
+  - Software delivery
+  owners:
+    business: dir-engineering
+    technical: it-platforms
+  contract:
+    subprocessor_notice_days: 14
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 180
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2028-09-30
+- id: V-06
+  name: Palette Pop
+  service: Marketing design and asset studio
+  tier: 3
+  data:
+  - confidential
+  - public
+  processes:
+  - Campaign design
+  owners:
+    business: dir-marketing
+    technical: it-platforms
+  contract:
+    subprocessor_notice_days: 0
+    right_to_object: false
+    ai_training_on_our_data: allowed
+    max_retention_days: 365
+    allowed_locations:
+    - Canada
+    - United States
+    - European Union
+    renewal: 2028-01-31
+- id: V-07
+  name: Relay Dispatch
+  service: Incident paging and on-call
+  tier: 1
+  data:
+  - internal
+  processes:
+  - IT incident response
+  owners:
+    business: dir-it
+    technical: it-platforms
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: false
+    ai_training_on_our_data: opt_in_only
+    max_retention_days: 400
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2028-05-31
+- id: V-08
+  name: Lanyard Learning
+  service: Staff learning platform
+  tier: 3
+  data:
+  - employee_personal
+  processes:
+  - Staff training
+  owners:
+    business: vp-people
+    technical: hr-systems
+  contract:
+    subprocessor_notice_days: 14
+    right_to_object: false
+    ai_training_on_our_data: allowed
+    max_retention_days: 730
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2028-08-31
+- id: V-09
+  name: Tally Expenses
+  service: Employee expense claims
+  tier: 2
+  data:
+  - employee_personal
+  - confidential
+  processes:
+  - Expense claims
+  owners:
+    business: dir-finance-ops
+    technical: finance-systems
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: opt_in_only
+    max_retention_days: 2555
+    allowed_locations:
+    - Canada
+    - United States
+    renewal: 2028-10-31
+- id: V-10
+  name: Meridian Intake
+  service: Claims intake and triage
+  tier: 1
+  data:
+  - client_personal
+  - health
+  - confidential
+  processes:
+  - Claims intake
+  owners:
+    business: dir-claims
+    technical: claims-systems
+  contract:
+    subprocessor_notice_days: 30
+    right_to_object: true
+    ai_training_on_our_data: prohibited
+    max_retention_days: 180
+    allowed_locations:
+    - Canada
+    renewal: 2028-11-30

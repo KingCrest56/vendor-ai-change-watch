@@ -45,11 +45,25 @@ Regulators expect the monitoring: OSFI B-10 for Canadian banks and insurers, DOR
 | Weekly self-test: every kind of AI change planted into every vendor | **149 of 149** caught ([self-test](vendorwatch/selftest.py)); it already caught one weakness in itself during the build |
 | Attacks on the optional AI note: invented quotes, risk ratings, recommendations, obeying a vendor's hidden instruction | **12 of 12** refused, falling back to a fixed template ([attacks](eval/explain_attacks.yaml)) |
 | The same year with owners acting on the watch, and with nobody acting | Left alone, all 43 changes stay undecided and **all 8** contractual objection windows lapse. Acted on, none are open at year end; **2** windows were still missed by late decisions ([simulation](docs/simulation.md)) |
-| Blind test by a separate reviewer who never saw the code | In progress |
-| Automated tests, run on every push | **81** |
+| Blind test: a separate reviewer (a fresh AI session with no access to the code) wrote 10 new vendors and an answer key | First run: **27 of 38** caught and **7 of 14** harmless changes raised by mistake. Every cause is documented and fixed generally; re-run (no longer blind): 38 of 38, 0 false alarms ([review](docs/independent-review.md)) |
+| Automated tests, run on every push | **112** |
 
-The answer key was written by the person who wrote the rules, so it shows the rules do what was intended, not that
-the intent is complete. That is what the blind test is for.
+The first answer key was written by the person who wrote the rules, so it shows the rules do what was intended, not
+that the intent is complete. The blind test checked the intent: it found 11 misses and 7 false alarms, from seven
+causes such as "Cohere Inc." not matching "Cohere" and "pricing models" counting as AI. The first-run number is the
+honest one; the [independent review](docs/independent-review.md) shows each cause and its fix.
+
+## See it working
+
+- **Live issues:** the weekly watch has opened one issue per open change, each with the vendor's words, the due date
+  and a prepared decision branch, plus a weekly status issue ([issues](https://github.com/KingCrest56/vendor-ai-change-watch/issues)).
+- **A decision refused:** [pull request #6](https://github.com/KingCrest56/vendor-ai-change-watch/pull/6) accepts a new AI
+  provider on the vendor's own say-so ("pre-approved and low risk"), signed by the wrong person, with no co-signatures
+  and an expiry past the contract renewal. The decision check refuses it and lists all three problems.
+- **A decision accepted:** [pull request #7](https://github.com/KingCrest56/vendor-ai-change-watch/pull/7) passed the
+  check, was merged, and its hash is now on the append-only `decision-chain` branch.
+- **Run as a control:** owners, six testable controls with audit test steps, KRIs and a rollout plan:
+  [docs/control-testing.md](docs/control-testing.md).
 
 ## How a vendor change becomes a decision
 
@@ -124,8 +138,9 @@ Captures follow [docs/snapshot-format.md](docs/snapshot-format.md). The fictiona
   clauses, periodic attestation and the "I noticed a vendor change" form cover the rest.
 - **Captures are fictional and structured.** In production they would come from trust centers, subprocessor pages and
   change notices (or a third-party risk platform), and turning a web page into a capture needs its own testing.
-- **Recognizing an AI provider uses keywords and a list of provider names** ([policy.yaml](policy.yaml)). The blind test
-  shows where that holds and where it does not.
+- **Recognizing an AI provider uses vocabulary and a list of provider names** ([policy.yaml](policy.yaml)). The blind
+  test found 11 misses that way on its first run; the fixes widen the words but cannot list every way to describe AI.
+  The wording rule (AIW-09) is the safety net, and a second fresh blind set is the next test.
 - **The ServiceNow connector is tested against a mock** of the Table API, not yet a live instance.
 - **One account holds every role in this demo**, so separation of duties is designed, not demonstrated.
 - The framework and sector mappings are this project's reading, a starting point for control mapping, not legal advice.

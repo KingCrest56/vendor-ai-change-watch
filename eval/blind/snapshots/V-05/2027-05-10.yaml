@@ -1,0 +1,53 @@
+vendor: V-05
+captured: 2027-05-10
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Ironbark Cloud
+  purpose: Hosting and build runners
+  location: United States
+  effective: 2023-05-01
+- name: Relaymail
+  purpose: Email delivery
+  location: United States
+  effective: 2023-05-01
+- name: Kitebird Systems
+  purpose: LLM gateway and prompt routing for code suggestions
+  location: United States
+  effective: 2027-03-08
+- name: Basalt Compute
+  purpose: GPU inference hosting
+  location: Canada
+  effective: 2027-05-12
+ai_features:
+- name: Commit message suggestions
+  default: 'off'
+  customer_content: true
+  model_provider: in-house
+- name: Copilot for pull requests
+  default: 'on'
+  customer_content: true
+  model_provider: Kitebird Systems
+terms:
+  ai_training: never
+  retention_days: 90
+  locations:
+  - Canada
+  - United States
+assurance:
+  soc2_period_end: 2026-12-31
+  soc2_opinion: unqualified
+  carved_out:
+  - Ironbark Cloud
+text:
+  terms: We do not use customer code to train AI models. We keep repository backups for 90 days. We process customer
+    data in Canada and the United States.
+  subprocessors: 'Ironbark Cloud: Hosting and build runners, United States, effective 2023-05-01. Relaymail: Email
+    delivery, United States, effective 2023-05-01. Kitebird Systems: LLM gateway and prompt routing for code suggestions,
+    United States, effective 2027-03-08. Basalt Compute: GPU inference hosting, Canada, effective 2027-05-12.'
+  ai_features: Commit message suggestions is off by default and uses your content. Commit message suggestions runs
+    on our own models. Copilot for pull requests is on by default and uses your content. Copilot for pull requests
+    runs on models from Kitebird Systems.
+  assurance: 'Our latest SOC 2 Type II report covers the period ending 2026-12-31, with an unqualified opinion.
+    These subservice organizations are carved out of the report: Ironbark Cloud.'
+  ai_faq: Organization owners control which AI features are available.
+  notices: Because of capacity constraints, Basalt Compute now starts on 2027-05-12 instead of 2027-05-31.

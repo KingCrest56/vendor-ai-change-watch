@@ -89,6 +89,11 @@ class Policy:
     ai_terms: tuple
     customer_data_terms: tuple
     improvement_terms: tuple
+    legal_suffixes: tuple = ()
+    reduction_terms: tuple = ()
+    condition_terms: tuple = ()
+    location_aliases: dict = None
+    location_groups: dict = None
 
 
 OUTCOMES = ("accept", "turn_off", "renegotiate", "object", "exit")
@@ -106,7 +111,8 @@ def load_policy(path: Path = ROOT / "policy.yaml") -> Policy:
     if order != ("never", "opt_in", "opt_out", "always"):
         raise InvalidInput(f"{w}: training_order must be never, opt_in, opt_out, always")
     pats = []
-    for key in ("ai_purpose_patterns", "ai_terms", "customer_data_terms", "improvement_terms"):
+    for key in ("ai_purpose_patterns", "ai_terms", "customer_data_terms", "improvement_terms",
+                "reduction_terms", "condition_terms"):
         items = _strs(raw, key, w)
         for p in items:
             try:
@@ -129,7 +135,18 @@ def load_policy(path: Path = ROOT / "policy.yaml") -> Policy:
         ai_terms=pats[1],
         customer_data_terms=pats[2],
         improvement_terms=pats[3],
+        legal_suffixes=tuple(x.lower() for x in _strs(raw, "legal_suffixes", w)),
+        reduction_terms=pats[4],
+        condition_terms=pats[5],
+        location_aliases={str(k): _require_text(v, f"{w} location_aliases.{k}") for k, v in _get(raw, "location_aliases", dict, w).items()},
+        location_groups={str(k): tuple(_strs({"m": v}, "m", f"{w} location_groups.{k}")) for k, v in _get(raw, "location_groups", dict, w).items()},
     )
+
+
+def _require_text(v, where: str) -> str:
+    if not isinstance(v, str) or not v.strip():
+        raise InvalidInput(f"{where}: must be text")
+    return v
 
 
 @dataclass(frozen=True)
