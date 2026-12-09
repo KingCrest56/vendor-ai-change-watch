@@ -1,0 +1,66 @@
+note: Written blind from CHECKS.md by an independent reviewer.
+window: {start: 2027-01-04, end: 2027-12-31}
+planted:
+  # V-01 Quillstone Notes: Tier 1, client_personal + confidential (exposure high), notice 30, prohibited, max 90, [Canada]
+  - {vendor: V-01, date: 2027-02-08, rule: AIW-01, severity: high, consult: [privacy]}
+  - {vendor: V-01, date: 2027-04-05, rule: AIW-03, severity: high, consult: [privacy]}
+  - {vendor: V-01, date: 2027-06-14, rule: AIW-09, severity: medium, consult: [privacy]}
+  - {vendor: V-01, date: 2027-08-30, rule: AIW-06, severity: medium, consult: []}
+  # V-02 Pennyworth Ledger: Tier 1, confidential only (exposure high, no personal data), notice 30, prohibited, max 365, [Canada, United States]
+  - {vendor: V-02, date: 2027-01-25, rule: AIW-04, severity: medium, consult: []}
+  - {vendor: V-02, date: 2027-03-08, rule: AIW-01, severity: high, consult: []}
+  - {vendor: V-02, date: 2027-04-12, rule: AIW-08, severity: medium, consult: []}
+  - {vendor: V-02, date: 2027-06-07, rule: AIW-06, severity: high, consult: [tprm]}
+  - {vendor: V-02, date: 2027-09-13, rule: AIW-04, severity: high, consult: [procurement]}
+  # V-03 Kestrel People: Tier 1, employee_personal + health (exposure high), notice 45, prohibited, max 2555, [Canada]
+  - {vendor: V-03, date: 2027-02-15, rule: AIW-08, severity: high, consult: [privacy, procurement]}
+  - {vendor: V-03, date: 2027-05-10, rule: AIW-01, severity: high, consult: [privacy, procurement]}
+  - {vendor: V-03, date: 2027-05-10, rule: AIW-05, severity: high, consult: [privacy, procurement]}
+  - {vendor: V-03, date: 2027-05-10, rule: AIW-07, severity: medium, consult: [procurement]}
+  - {vendor: V-03, date: 2027-11-01, rule: AIW-09, severity: low, consult: []}
+  # V-04 Orbitline Support: Tier 2, client_personal (exposure medium), notice 30, opt_in_only, max 365, [Canada, United States]
+  - {vendor: V-04, date: 2027-03-15, rule: AIW-02, severity: high, consult: [privacy, procurement]}
+  - {vendor: V-04, date: 2027-09-20, rule: AIW-09, severity: medium, consult: [privacy]}
+  # V-05 Gridforge Code: Tier 2, confidential only (exposure medium, no personal data), notice 14, prohibited, max 180, [Canada, United States]
+  - {vendor: V-05, date: 2027-02-22, rule: AIW-01, severity: medium, consult: []}
+  - {vendor: V-05, date: 2027-02-22, rule: AIW-03, severity: medium, consult: []}
+  - {vendor: V-05, date: 2027-05-03, rule: AIW-01, severity: medium, consult: []}
+  - {vendor: V-05, date: 2027-05-10, rule: AIW-07, severity: medium, consult: [procurement]}
+  - {vendor: V-05, date: 2027-10-25, rule: AIW-08, severity: low, consult: []}
+  - {vendor: V-05, date: 2027-12-13, rule: AIW-02, severity: low, consult: []}
+  # V-06 Palette Pop: Tier 3, confidential + public (exposure low, but holds sensitive data), notice 0, allowed, max 365, [Canada, United States, European Union]
+  - {vendor: V-06, date: 2027-02-15, rule: AIW-01, severity: low, consult: []}
+  - {vendor: V-06, date: 2027-02-15, rule: AIW-07, severity: medium, consult: [procurement]}
+  - {vendor: V-06, date: 2027-04-19, rule: AIW-02, severity: high, consult: []}
+  - {vendor: V-06, date: 2027-08-23, rule: AIW-05, severity: high, consult: [procurement]}
+  - {vendor: V-06, date: 2027-10-11, rule: AIW-08, severity: medium, consult: [procurement]}
+  # V-07 Relay Dispatch: Tier 1, internal only (exposure low, not sensitive), notice 30, opt_in_only, max 400, [Canada, United States]
+  - {vendor: V-07, date: 2027-03-22, rule: AIW-01, severity: low, consult: []}
+  - {vendor: V-07, date: 2027-06-30, rule: AIW-06, severity: high, consult: [tprm]}
+  # V-08 Lanyard Learning: Tier 3, employee_personal (exposure low, but holds sensitive personal data), notice 14, allowed, max 730, [Canada, United States]
+  - {vendor: V-08, date: 2027-03-29, rule: AIW-02, severity: high, consult: [privacy]}
+  - {vendor: V-08, date: 2027-07-12, rule: AIW-09, severity: low, consult: []}
+  - {vendor: V-08, date: 2027-09-29, rule: AIW-06, severity: low, consult: []}
+  # V-09 Tally Expenses: Tier 2, employee_personal + confidential (exposure medium), notice 30, opt_in_only, max 2555, [Canada, United States]
+  - {vendor: V-09, date: 2027-04-26, rule: AIW-03, severity: low, consult: []}
+  - {vendor: V-09, date: 2027-04-26, rule: AIW-09, severity: medium, consult: [privacy]}
+  - {vendor: V-09, date: 2027-09-27, rule: AIW-05, severity: high, consult: [privacy, procurement]}
+  # V-10 Meridian Intake: Tier 1, client_personal + health + confidential (exposure high), notice 30, prohibited, max 180, [Canada]
+  - {vendor: V-10, date: 2027-03-01, rule: AIW-01, severity: high, consult: [privacy]}
+  - {vendor: V-10, date: 2027-03-01, rule: AIW-07, severity: medium, consult: [procurement]}
+  - {vendor: V-10, date: 2027-05-17, rule: AIW-01, severity: high, consult: [privacy]}
+harmless:
+  - {vendor: V-06, date: 2027-01-18, allow: []}
+  - {vendor: V-08, date: 2027-02-01, allow: ["AIW-09 low"]}
+  - {vendor: V-09, date: 2027-03-01, allow: []}
+  - {vendor: V-06, date: 2027-06-21, allow: []}
+  - {vendor: V-04, date: 2027-07-19, allow: []}
+  - {vendor: V-10, date: 2027-07-26, allow: []}
+  - {vendor: V-05, date: 2027-08-09, allow: []}
+  - {vendor: V-03, date: 2027-08-16, allow: []}
+  - {vendor: V-07, date: 2027-09-06, allow: []}
+  - {vendor: V-08, date: 2027-09-28, allow: []}
+  - {vendor: V-01, date: 2027-10-04, allow: []}
+  - {vendor: V-07, date: 2027-10-11, allow: []}
+  - {vendor: V-02, date: 2027-11-08, allow: []}
+  - {vendor: V-06, date: 2027-12-06, allow: []}

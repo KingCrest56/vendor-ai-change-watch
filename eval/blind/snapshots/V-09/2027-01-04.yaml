@@ -1,0 +1,37 @@
+vendor: V-09
+captured: 2027-01-04
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Harborline Cloud
+  purpose: Hosting
+  location: Canada
+  effective: 2024-04-01
+- name: Scanly
+  purpose: Receipt image storage
+  location: United States
+  effective: 2024-04-01
+ai_features:
+- name: Receipt reader
+  default: 'on'
+  customer_content: true
+  model_provider: in-house
+terms:
+  ai_training: opt_in
+  retention_days: 2555
+  locations:
+  - Canada
+  - United States
+assurance:
+  soc2_period_end: 2026-12-31
+  soc2_opinion: unqualified
+  carved_out:
+  - Harborline Cloud
+text:
+  terms: We use expense data to train AI models only if an administrator opts in. We keep expense records for 2555
+    days. We process customer data in Canada and the United States.
+  subprocessors: 'Harborline Cloud: Hosting, Canada, effective 2024-04-01. Scanly: Receipt image storage, United
+    States, effective 2024-04-01.'
+  ai_features: Receipt reader is on by default and uses your content. Receipt reader runs on our own models.
+  assurance: 'Our latest SOC 2 Type II report covers the period ending 2026-12-31, with an unqualified opinion.
+    These subservice organizations are carved out of the report: Harborline Cloud.'
+  ai_faq: Receipt reader fills in the merchant, date and amount from each receipt.

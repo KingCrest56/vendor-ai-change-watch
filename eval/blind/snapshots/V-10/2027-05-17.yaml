@@ -1,0 +1,46 @@
+vendor: V-10
+captured: 2027-05-17
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Tamarack Cloud
+  purpose: Hosting
+  location: Canada
+  effective: 2023-11-01
+- name: Docuvault Scanning
+  purpose: Paper claim scanning
+  location: Canada
+  effective: 2023-11-01
+- name: Corvid Data Services
+  purpose: Database administration support and generative AI claim search
+  location: Canada
+  effective: 2027-06-21
+- name: Sable Predictive Analytics
+  purpose: Predictive claim-severity scoring using neural networks
+  location: Canada
+  effective: 2027-03-30
+ai_features:
+- name: Claim triage
+  default: 'on'
+  customer_content: true
+  model_provider: in-house
+terms:
+  ai_training: never
+  retention_days: 120
+  locations:
+  - Canada
+assurance:
+  soc2_period_end: 2026-10-31
+  soc2_opinion: unqualified
+  carved_out:
+  - Tamarack Cloud
+text:
+  terms: We do not use claimant data to train AI models. We keep claim files for 120 days after a claim closes.
+    We process customer data in Canada.
+  subprocessors: 'Tamarack Cloud: Hosting, Canada, effective 2023-11-01. Docuvault Scanning: Paper claim scanning,
+    Canada, effective 2023-11-01. Corvid Data Services: Database administration support and generative AI claim
+    search, Canada, effective 2027-06-21. Sable Predictive Analytics: Predictive claim-severity scoring using neural
+    networks, Canada, effective 2027-03-30.'
+  ai_features: Claim triage is on by default and uses your content. Claim triage runs on our own models.
+  assurance: 'Our latest SOC 2 Type II report covers the period ending 2026-10-31, with an unqualified opinion.
+    These subservice organizations are carved out of the report: Tamarack Cloud.'
+  ai_faq: Claim triage ranks new claims for review; a claims handler makes every decision.

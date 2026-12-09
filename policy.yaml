@@ -29,46 +29,97 @@ sensitive_data: [client_personal, employee_personal, health, confidential]
 training_order: [never, opt_in, opt_out, always]
 
 # A subprocessor counts as an AI provider if its purpose matches one of these patterns
-# or its name is on the list below. Keyword lists are a known limitation (see README).
+# or its name is on the list below. Keyword lists are a known limitation (see README);
+# the blind test in eval/blind/ showed where the first version's list fell short.
 ai_purpose_patterns:
   - '\bai\b'
   - 'artificial intelligence'
   - 'machine learning'
   - '\bml\b'
   - '\bllms?\b'
-  - 'large language'
+  - 'large[- ]?(scale )?language'
+  - 'natural language'
+  - '\bnlp\b'
   - 'generative'
   - '\bmodels?\b'
   - 'inference'
-  - 'speech[- ]to[- ]text'
+  - 'neural'
+  - 'deep learning'
+  - 'computer vision'
+  - 'predictive (scoring|model|analytics)'
+  - '(speech|voice)[- ]to[- ]text'
   - 'speech recognition'
   - 'transcription'
   - 'summari[sz]ation'
+  - 'copilot'
+  - 'chatbot'
+  - 'embeddings?'
+# Names are compared after removing punctuation and legal suffixes, so "Cohere Inc." matches "Cohere".
 known_model_providers:
   - OpenAI
   - Anthropic
   - Google Gemini
+  - Google Vertex AI
   - Azure OpenAI
   - Amazon Bedrock
   - Cohere
   - Mistral
   - Meta Llama
+  - AI21 Labs
+  - Aleph Alpha
+  - Deepgram
+  - AssemblyAI
+  - Speechmatics
+  - ElevenLabs
+  - Hugging Face
+  - Stability AI
+  - Perplexity
+  - xAI
+  - Groq
+  - Together AI
+  - Fireworks AI
+  - Replicate
   # fictional providers used in this repository's scenario
   - Arcadia Models
   - Quillmind
   - Tessellate AI
+legal_suffixes: [inc, incorporated, llc, ltd, limited, gmbh, ag, sa, sas, bv, nv, plc, corp, corporation, co, company, lp, llp, pty, ulc]
 
-# Words that make a changed sentence in a vendor's terms an "AI wording" change.
+# Words that make a changed sentence an "AI wording" change. Bare "model" and "training" are
+# too broad ("pricing models", "privacy training"), so they count only in an AI context.
 ai_terms:
   - '\bai\b'
   - 'artificial intelligence'
   - 'machine learning'
-  - '\bmodels?\b'
   - '\bllms?\b'
+  - 'large[- ]?(scale )?language'
   - 'generative'
-  - '\btrain(s|ed|ing)?\b'
+  - 'neural'
+  - 'copilot'
   - 'automated decision'
-# A wording change is raised to medium for a Tier 1 vendor when a new sentence mentions
-# both your data and training or improving models.
-customer_data_terms: ['\bcustomers?\b', '\bclients?\b', '\byour (data|content|information|code|messages|files)\b']
+  - '\b(ai|language|ml|machine[- ]learning|foundation|generative|neural|predictive|own|third[- ]party)\s+models?\b'
+  - '\b(train|improv|tun|fine[- ]tun)\w*\s+(?:[\w-]+\s+){0,4}(models?|ai|algorithms?|systems?|llms?|assistants?)\b'
+  - '\btraining data\b'
+  - '\bmodels?[- ](training|improvement)\b'
+# A wording change is raised to medium for a Tier 1 or Tier 2 vendor holding sensitive data when a
+# new sentence mentions both your data and training or improving models.
+customer_data_terms: ['\bcustomers?\b', '\bclients?\b', '\byour (data|content|information|code|messages|files|conversations)\b', '\bcontent you (share|store|upload|provide|send)\b', '\byou (share|upload|store)\b']
 improvement_terms: ['\btrain', '\bimprov', '\bmodels?\b', 'fine[- ]tun']
+# A sentence that only says AI use stopped is good news, not a decision, unless it carries a condition.
+reduction_terms: ['\bno longer\b', '\bretired?\b', '\bdiscontinu', '\bstopped\b', '\bremoved\b', '\bdo(es)? not\b', '\bwill not\b', '\bnever\b']
+condition_terms: ['\bunless\b', '\bexcept\b', '\buntil\b', '\bhowever\b', '\bbut\b', '\bmay\b']
+
+# Location names: aliases are read as the name they stand for, and a contract that allows a group
+# (the European Union) allows each of its members.
+location_aliases:
+  USA: United States
+  US: United States
+  U.S.: United States
+  U.S.A.: United States
+  United States of America: United States
+  UK: United Kingdom
+  U.K.: United Kingdom
+  Great Britain: United Kingdom
+  EU: European Union
+location_groups:
+  European Union: [Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden]

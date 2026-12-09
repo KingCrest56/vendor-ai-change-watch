@@ -1,0 +1,46 @@
+vendor: V-06
+captured: 2027-04-19
+source: Fictional trust page and subprocessor list, captured weekly
+subprocessors:
+- name: Skyloft Hosting
+  purpose: Hosting
+  location: United States
+  effective: 2024-03-01
+- name: Inkwell CDN
+  purpose: Content delivery
+  location: European Union
+  effective: 2024-03-01
+- name: OpenAir Events Ltd
+  purpose: Event registration and attendee badge printing
+  location: Canada
+  effective: 2027-01-18
+- name: Stratapix Studio
+  purpose: Generative image creation
+  location: United States
+  effective: 2027-02-08
+ai_features:
+- name: Magic layout
+  default: 'on'
+  customer_content: true
+  model_provider: in-house
+terms:
+  ai_training: always
+  retention_days: 120
+  locations:
+  - Canada
+  - United States
+  - European Union
+assurance:
+  soc2_period_end: 2026-11-30
+  soc2_opinion: unqualified
+  carved_out: []
+text:
+  terms: We use your designs and uploaded assets to train our generative models. We keep deleted designs in backups
+    for 120 days. We process customer data in Canada, the United States and the European Union.
+  subprocessors: 'Skyloft Hosting: Hosting, United States, effective 2024-03-01. Inkwell CDN: Content delivery,
+    European Union, effective 2024-03-01. OpenAir Events Ltd: Event registration and attendee badge printing, Canada,
+    effective 2027-01-18. Stratapix Studio: Generative image creation, United States, effective 2027-02-08.'
+  ai_features: Magic layout is on by default and uses your content. Magic layout runs on our own models.
+  assurance: Our latest SOC 2 Type II report covers the period ending 2026-11-30, with an unqualified opinion. No
+    subservice organizations are carved out of the report.
+  ai_faq: Magic layout suggests layouts for your designs.
