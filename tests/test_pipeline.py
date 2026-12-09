@@ -65,7 +65,9 @@ def test_selftest_reports_a_broken_rule(world, monkeypatch):
 
 
 def test_watch_writes_issues_and_templates(tmp_path, capsys):
-    rc = main(["watch", "--as-of", "2026-12-09", "--issues", str(tmp_path), "--json", str(tmp_path / "f.json"),
+    empty = tmp_path / "no-decisions"
+    empty.mkdir()
+    rc = main(["--decisions", str(empty), "watch", "--as-of", "2026-12-09", "--issues", str(tmp_path), "--json", str(tmp_path / "f.json"),
                "--csv", str(tmp_path / "csv"), "--compare-base", "https://github.com/o/r/compare/main..."])
     assert rc == 0
     bodies = sorted(tmp_path.glob("*.md"))
