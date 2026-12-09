@@ -1,0 +1,2 @@
+# Append-only record of signed decisions: link, file hash, file. Edited or deleted decisions break it.
+f9f85f7456a3a9c07103f4482809e3682bea2f6fd98072fe7104fbddb7369f08 def47633ef2d0e8c1fc2a737896c7f68cf724ea3bbff50a55690ccfd369ccb7a V-07-2026-11-30-AIW-03.yaml
