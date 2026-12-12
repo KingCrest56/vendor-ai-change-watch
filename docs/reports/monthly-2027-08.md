@@ -38,7 +38,7 @@ None this month.
   - Route Expense: your data can now go to a location the contract does not allow (European Union), high
   - Quorum CRM: an AI feature changed or hid its model provider (Deal insights), high
   - Northstar Chat: the vendor's AI-training terms got looser (AI training), high
-  - Talentry: a new AI provider is processing your data (Tessellate AI), medium
+  - Talentry: the vendor disclosed a new AI processing role (Tessellate AI), medium
   - Talentry: the vendor gave less notice than the contract requires (Tessellate AI), medium
   - Ledgerline: the vendor changed what it says about AI (AI wording), low
 - 5 decision(s) recorded by owners, and 1 re-decided at contract renewal.
@@ -47,7 +47,7 @@ None this month.
 
 | Vendor | Change | Severity | Decides | Due | Status |
 |---|---|---|---|---|---|
-| Talentry | A new AI provider is processing your data (Tessellate AI) | medium | VP, People | 2027-09-27 | Awaiting decision |
+| Talentry | The vendor disclosed a new AI processing role (Tessellate AI) | medium | VP, People | 2027-09-27 | Awaiting decision |
 | Talentry | The vendor gave less notice than the contract requires (Tessellate AI) | medium | VP, People | 2027-09-27 | Awaiting decision |
 
 _Fictional company and vendors. Rules set severity and due dates; owners decide; the optional AI note only explains._

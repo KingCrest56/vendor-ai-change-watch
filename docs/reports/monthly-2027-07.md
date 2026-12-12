@@ -37,7 +37,7 @@ None this month.
 - 4 AI change(s) detected across 3 vendor(s).
   - Harbor HR: a new or changed AI feature uses your content (Benefits assistant), high
   - Harbor HR: an AI feature changed or hid its model provider (Benefits assistant), high
-  - Pulse Survey: a new AI provider is processing your data (Quillmind), medium
+  - Pulse Survey: the vendor disclosed a new AI processing role (Quillmind), medium
   - Brightdesk: a new or changed AI feature uses your content (Ticket summaries), medium
 - 5 decision(s) recorded by owners, and 2 re-decided at contract renewal.
 

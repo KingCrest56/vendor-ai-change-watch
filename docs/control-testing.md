@@ -32,6 +32,8 @@ it. Everything named as evidence below exists in this repository.
 merged decision that fails `gate` on re-performance; a chain that does not verify; a past-due high change missing
 from the monthly report; a rule change merged without passing CI.
 
+When testing decision history, compare chain coverage with decisions already recorded on the base branch. A missing chain or a missing historical entry fails the explicit chain check. Newly proposed decisions may await their first entry. Keep a separately retained copy and limit who can change the workflow and chain branch in a live deployment.
+
 ## A worked test of a tenant setting
 
 For a `turn_off` decision, trace the ticket from authorization to a dated tenant readback, then compare it with the setting observed by a separate reviewer. At renewal, sample the new evidence and the new decision. The [Quorum CRM workpaper](closure-evidence.md) includes two ticket IDs, a synthetic evidence file and a reproducible test. The gate checks the evidence reference. A reviewer judges whether the evidence supports closure.

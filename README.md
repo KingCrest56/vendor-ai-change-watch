@@ -8,11 +8,13 @@ I built Vendor AI Change Watch to help a business owner answer that question. In
 
 The weekly GitHub workflow compares **structured, fictional vendor disclosures**. Nine rules use the service, data and contract to assign severity, a due date and accountable roles. In the scenario, the Director of Client Services records an objection on 20 November, with Privacy and Procurement co-signing. The internal decision was due on 26 November and the contractual objection window ran to 31 December. [Vendor disclosure](snapshots/V-01/2026-11-16.yaml) · [Owner's decision](scenario/decisions/V-01-2026-11-16-AIW-01.yaml)
 
-**See the work:** [LinkedIn case study (PDF)](docs/portfolio/vendor-ai-change-watch.pdf) · [Setting change and renewal evidence](docs/closure-evidence.md) · [September executive brief (PDF)](docs/portfolio/september-executive-brief.pdf)
+**Portfolio** · [Architecture and pilot decision](docs/security-architecture-review.md) · [LinkedIn case study (PDF)](docs/portfolio/vendor-ai-change-watch.pdf) · [Setting change and renewal evidence](docs/closure-evidence.md) · [September executive brief (PDF)](docs/portfolio/september-executive-brief.pdf)
 
 **Who owns what.** The business owner decides whether to accept, turn off, renegotiate, object or exit. The gate validates the declared roles and required evidence references. A code owner reviews the record. The chain makes edits to recorded decisions detectable. A technical owner applies any configuration change. The GitHub demo uses one account for all roles. [Human oversight](docs/human-oversight.md)
 
 > Independent project by Frank Akah. Acme Financial, its 15 vendors and its decisions are fictional. The project uses synthetic data. Live webpage capture requires separate integration and validation. The optional ServiceNow connector has been tested against a mock API.
+
+![Vendor AI Change Watch case study preview. The first blind run detected 27 of 38 changes. The rerun detected 38 of 38 and matched 36 routing expectations.](docs/portfolio/social-preview.png)
 
 ## Results
 
@@ -46,25 +48,25 @@ causes such as "Cohere Inc." not matching "Cohere" and "pricing models" counting
 ## How a vendor change becomes a decision
 
 ```mermaid
-flowchart LR
-    V[Structured vendor disclosures<br/>fictional fixtures] --> C[Latest capture and history]
-    C --> R[Nine rules<br/>compare with last week]
-    P[policy.yaml and<br/>the vendor's contract] --> R
-    R --> F[Finding: severity, due date,<br/>objection deadline,<br/>who decides and co-signs]
-    F --> I[GitHub issue + prepared<br/>decision branch<br/>ServiceNow task, optional]
-    I --> D[Business owner decides:<br/>accept, turn off, renegotiate,<br/>object or exit]
-    D --> K{Decision check}
-    K -->|wrong signer, no proof,<br/>late objection| X[Refused]
-    K -->|valid| A[Code owner approves<br/>and merges]
-    A --> H[Append-only<br/>decision chain]
-    A --> M[Monthly page<br/>for executives]
+flowchart TD
+    V["Dated vendor disclosures"] --> R["Nine rules"]
+    C["Vendor register and contract"] --> R
+    R --> F["Finding and deadline"]
+    F --> E["Optional AI selection of source excerpts"]
+    F --> O["Business owner and required co-signers"]
+    E --> O
+    O --> G{"Decision checks pass?"}
+    G -->|Revise| O
+    G -->|Pass| H["Code-owner review and recorded decision"]
+    F --> M["Executive report"]
+    H --> M
 ```
 
 ## The nine rules
 
 | Rule | Catches |
 |---|---|
-| AIW-01 | A new AI provider is processing your data (with the contract's objection deadline) |
+| AIW-01 | A newly disclosed AI processing role that may affect the tenant, with the applicable objection deadline |
 | AIW-02 | AI-training terms got looser (never → opt-in → opt-out → always) |
 | AIW-03 | A new AI feature, or one now on by default with your content |
 | AIW-04 | Data kept longer, flagged high past the contract's maximum |
@@ -86,7 +88,7 @@ and MANAGE 3.1, SOC 2 CC9.2): [CHECKS.md](CHECKS.md).
 | **Branch rules and CODEOWNERS** | The check must pass and a code owner must approve before a decision counts |
 | **ServiceNow** (optional) | Mock-tested Table API connector for creating, updating and closing tasks in the owning team's queue ([setup and test boundary](docs/servicenow.md)) |
 | **Excel or Power BI** | `vendorwatch watch --csv out/` writes every change, owner, due date and decision as CSV |
-| **Claude API** (optional) | A plain-language note per change, checked against the vendor's own words before anyone sees it |
+| **Claude API** (optional) | Selects verified excerpts from the finding’s original capture. Local code renders the explanation and keeps the rules and owner decision separate |
 
 ## Monthly page for executives
 
@@ -136,7 +138,7 @@ At MSH Americas, I created a shared review record for more than 20 AI and SaaS i
 ## Credit
 
 I chose the problem and set the requirements: people decide, rules set severity, every claim is tested against known
-answers, and a separate reviewer attacks it blind. I built it with Claude, which wrote most of the code. Every number
-above is reproduced by the tests and CI. The same method (rules decide, AI explains, a person signs, and every
+answers, and a separate reviewer attacks it blind. I built the original implementation with Claude, which wrote most of its code. I used Codex for a follow-up architecture review, implementation changes and regression testing. Every number
+above is reproduced by the tests and CI. The same method (rules set severity, AI selects supporting quotes, a person decides, and every
 claim is tested against known answers) is behind my
 [AI agent security review](https://github.com/KingCrest56/ai-agent-security-review).

@@ -36,7 +36,7 @@ None this month.
 
 - 5 AI change(s) detected across 4 vendor(s).
   - Codelane: the vendor's AI-training terms got looser (AI training), high
-  - Claimwise: a new AI provider is processing your data (Arcadia Models), high
+  - Claimwise: the vendor disclosed a new AI processing role (Arcadia Models), high
   - Lumen Notes: an AI feature changed or hid its model provider (Call summaries), medium
   - Brandkit: an AI feature changed or hid its model provider (Magic layout), medium
   - Brandkit: a new or changed AI feature uses your content (Magic layout), low

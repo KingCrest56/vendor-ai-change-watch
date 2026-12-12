@@ -37,7 +37,7 @@ Every vendor we approved can add AI between reviews. This page shows what change
 - 5 AI change(s) detected across 3 vendor(s).
   - Claimwise: a new or changed AI feature uses your content (Claim triage assistant), high
   - Claimwise: an AI feature changed or hid its model provider (Claim triage assistant), high
-  - Parcel Sign: a new AI provider is processing your data (Arcadia Models), medium
+  - Parcel Sign: the vendor disclosed a new AI processing role (Arcadia Models), medium
   - Parcel Sign: the vendor gave less notice than the contract requires (Arcadia Models), medium
   - Talentry: a new or changed AI feature uses your content (Candidate match), medium
 - 5 decision(s) recorded by owners.

@@ -48,7 +48,7 @@ jobs:
       - name: Run the watch and its self-test
         id: watch
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ env.DRY_RUN == 'false' && secrets.ANTHROPIC_API_KEY || '' }}
         run: |
           AS_OF="${AS_OF:-$(date -u +%F)}"
           echo "AS_OF=$AS_OF" >> "$GITHUB_ENV"
@@ -70,7 +70,7 @@ jobs:
             cat out/monthly.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Prepare one decision branch per open change
-        if: env.PUBLISH == 'true'
+        if: env.PUBLISH == 'true' && steps.watch.outputs.selftest_failed == 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -89,7 +89,7 @@ jobs:
           done
           git checkout -q main
       - name: Open, update or close one issue per change
-        if: env.PUBLISH == 'true'
+        if: env.PUBLISH == 'true' && steps.watch.outputs.selftest_failed == 'false'
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
@@ -131,7 +131,7 @@ jobs:
               }
             }
       - name: Send each change to ServiceNow (only if configured)
-        if: env.PUBLISH == 'true' && env.HAS_SERVICENOW == 'true'
+        if: env.PUBLISH == 'true' && steps.watch.outputs.selftest_failed == 'false' && env.HAS_SERVICENOW == 'true'
         env:
           SERVICENOW_INSTANCE: ${{ secrets.SERVICENOW_INSTANCE }}
           SERVICENOW_USER: ${{ secrets.SERVICENOW_USER }}
