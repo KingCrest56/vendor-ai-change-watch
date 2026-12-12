@@ -69,12 +69,14 @@ def issue_body(item: Item, vendor, owners, note: str, note_source: str, compare_
              f"**{f.severity}** · due **{f.due}** · {STATE[item.state]}", "",
              "### What changed", "",
              f"- Before: {md_safe(f.before)}", f"- After: {md_safe(f.after)}", "",
-             "The vendor's own words:", ""]
+             "Evidence from the disclosure or its structured fields", ""]
+    if f.source_capture:
+        lines += [f"Source capture: `snapshots/{f.vendor}/{f.source_capture}.yaml`", ""]
     lines += [f"> {md_safe(q)}" for q in f.quotes] + [""]
     lines += ["### Why it matters", "", md_safe(f.why)]
     if f.contract:
         lines += [""] + [f"- {md_safe(c)}" for c in f.contract]
-    lines += ["", f"_Plain-language note ({'AI-written, checked against the vendor text' if note_source == 'ai' else 'fixed template'}):_ {md_safe(note)}", "",
+    lines += ["", f"_Plain-language note ({'fixed explanation with AI-selected vendor excerpts' if note_source == 'ai' else 'fixed template'}):_ {md_safe(note)}", "",
               "### Who decides", "",
               f"- **Decides:** {owner_label(owners, f.decide)}"]
     if f.consult:
@@ -83,7 +85,7 @@ def issue_body(item: Item, vendor, owners, note: str, note_source: str, compare_
         lines.append(f"- **Applies a setting change:** {owner_label(owners, f.apply)}")
     lines += ["", "### How to decide", "",
               "Pick one outcome and record it as a pull request that adds `decisions/" + f.id + ".yaml`. "
-              "The decision check refuses a wrong signer, a missing co-signature, missing proof or a date after the deadline.", ""]
+              "The check validates the declared owner, required co-signatures and evidence references. An objection must meet the contract deadline.", ""]
     lines += [f"- `{k}`: {v}" for k, v in OUTCOME_HELP.items()]
     if compare_url:
         lines += ["", f"**[Open the prepared decision]({compare_url})**: fill in the blanks and merge. Merging is your Apply."]

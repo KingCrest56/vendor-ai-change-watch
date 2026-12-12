@@ -161,18 +161,31 @@ def parse_chain(text: str) -> list[tuple[str, str, str]]:
     return rows
 
 
-def verify_chain(text: str, folder: Path) -> list[str]:
-    """Every chained decision must still exist, unchanged, and the links must agree."""
+def verify_chain(text: str, folder: Path, *, recorded_folder: Path | None = None) -> list[str]:
+    """Verify chain links and file contents. Optionally require coverage of an already-recorded baseline."""
     problems, prev = [], GENESIS
-    for link, fh, name in parse_chain(text):
+    try:
+        rows = parse_chain(text)
+    except ValueError:
+        return ["chain: expected a link hash, file hash and decision filename on each record"]
+
+    names = set()
+    for link, fh, name in rows:
+        if Path(name).name != name or not name.endswith(".yaml") or name in names:
+            return ["chain: expected a unique decision filename in the decisions folder"]
+        names.add(name)
         if _link(prev, name, fh) != link:
             problems.append(f"chain: the link for {name} does not match; the chain itself was edited")
         path = Path(folder) / name
-        if not path.exists():
+        if not path.is_file():
             problems.append(f"chain: {name} was signed and later deleted")
         elif file_hash(path) != fh:
             problems.append(f"chain: {name} was changed after it was signed")
         prev = link
+    if recorded_folder is not None:
+        expected = {p.name for p in recorded_folder.glob("*.yaml")}
+        for name in sorted(expected - names):
+            problems.append(f"chain: no entry for previously recorded decision {name}")
     return problems
 
 

@@ -148,3 +148,15 @@ def test_chain_appends_only_new_decisions(tmp_path):
     second = dec.append_chain(first, tmp_path)
     assert second.startswith(first) and len(dec.parse_chain(second)) == 2
     assert dec.verify_chain(second, tmp_path) == []
+
+
+def test_chain_covers_baseline_and_allows_new_proposals(tmp_path):
+    base, proposed = tmp_path / "base", tmp_path / "proposed"
+    write(base / "A.yaml", "change: A\n")
+    write(proposed / "A.yaml", "change: A\n")
+    write(proposed / "B.yaml", "change: B\n")
+    first = dec.append_chain("", base)
+    assert dec.verify_chain(first, proposed, recorded_folder=base) == []
+    write(base / "B.yaml", "change: B\n")
+    assert dec.verify_chain(first, proposed, recorded_folder=base) == [
+        "chain: no entry for previously recorded decision B.yaml"]

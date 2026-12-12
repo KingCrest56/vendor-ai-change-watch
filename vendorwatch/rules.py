@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from .model import Policy, Snapshot, Vendor
 
 RULES = {
-    "AIW-01": "A new AI provider is processing your data",
+    "AIW-01": "The vendor disclosed a new AI processing role",
     "AIW-02": "The vendor's AI-training terms got looser",
     "AIW-03": "A new or changed AI feature uses your content",
     "AIW-04": "The vendor keeps your data longer",
@@ -44,6 +44,7 @@ class Finding:
     objection_deadline: dt.date | None = None
     id: str = ""
     due: dt.date | None = None
+    source_capture: dt.date | None = None
 
 
 def _any(patterns, text: str) -> bool:
@@ -150,7 +151,7 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy,
 
     def add(rule, severity, subject, before, after, why, quotes, route, contract=None, deadline=None):
         found.append(Finding(vendor=vendor.id, rule=rule, detected=when, severity=severity,
-                             subject=subject, title=RULES[rule], before=before, after=after,
+                             subject=subject, title=RULES[rule], before=before, after=after, source_capture=new.captured,
                              quotes=quotes, why=why, decide=route["decide"], consult=route["consult"],
                              apply=route["apply"], contract=contract or [], objection_deadline=deadline))
 
@@ -188,16 +189,16 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy,
         notes, deadline = [], None
         outside = not allowed_loc(sp.location, c.allowed_locations, policy)
         if outside:
-            notes.append(f"{sp.name} processes data in {place(sp.location)}, which the contract does not allow.")
+            notes.append(f"The vendor lists {sp.name} in {place(sp.location)}. Confirm whether this tenant uses that location under its contract.")
         if c.right_to_object:
             deadline = max(sp.effective, when + dt.timedelta(days=c.notice_days))
             notes.append(f"The contract gives a right to object; object by {deadline.isoformat()}.")
         if old is None:
-            before, why = "not listed", "A model provider that was never assessed now receives your data."
+            before, why = "not listed", "Confirm whether this tenant sends customer data to the newly listed provider."
         else:
             before = f"listed for {old.purpose}"
             line = f"Subprocessor re-described: {sp.name} now does {sp.purpose}, effective {sp.effective.isoformat()}"
-            why = "A subprocessor you approved for something else now uses AI on your data."
+            why = "The provider’s disclosed purpose now includes AI. Check which tenant workflows use it."
         add("AIW-01", exp, sp.name, before, line, why,
             quote(new, sp.name) or [line],
             _route(vendor, policy, privacy=True, procurement=outside), notes, deadline)
@@ -233,7 +234,7 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy,
             sev = exp if risky_on else "low"
             add("AIW-03", sev, f.name, "not offered",
                 f"{f.name}: default {f.default}, uses your content: {'yes' if f.customer_content else 'no'}",
-                "An AI feature nobody reviewed is " + ("already on for your users." if risky_on else "available to switch on."),
+                "The vendor lists a new feature. Confirm whether the tenant setting permits it to process client content.",
                 quote(new, f.name) or [f"New AI feature: {f.name}"],
                 _route(vendor, policy, privacy=f.customer_content, apply=True))
         else:
@@ -294,7 +295,7 @@ def detect(vendor: Vendor, prev: Snapshot, new: Snapshot, policy: Policy,
     for name in new.carved_out:
         if canon_name(name, policy) in ai_subs and canon_name(name, policy) not in old_carved:
             add("AIW-06", "medium", name, "covered or not listed", f"{name} carved out of the SOC 2 report",
-                "The SOC 2 report leaves out the AI provider, so no auditor has tested it for you.",
+                "This report carves out the provider. Request assurance covering the relevant service and period.",
                 quote(new, "carve") or [f"Carved out of SOC 2: {name}"],
                 _route(vendor, policy, privacy=False, tprm=True))
 
@@ -402,6 +403,7 @@ def assurance_lapses(vendor: Vendor, history: list[Snapshot], as_of: dt.date, po
             f"no newer report until {renewed.isoformat()}"
         out.append(Finding(vendor=vendor.id, rule="AIW-06", detected=detected, severity=sev, subject="SOC 2 lapsed",
                            title=RULES["AIW-06"], before=f"period ended {end.isoformat()}", after=after,
+                           source_capture=snap.captured,
                            quotes=[f"SOC 2 period end: {end.isoformat()}"],
                            why="The newest assurance report is more than 15 months old.",
                            decide=route["decide"], consult=route["consult"], apply=None))

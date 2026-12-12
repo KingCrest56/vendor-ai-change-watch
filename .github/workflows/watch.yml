@@ -48,7 +48,8 @@ jobs:
       - name: Run the watch and its self-test
         id: watch
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ env.DRY_RUN == 'false' && secrets.ANTHROPIC_API_KEY || '' }}
+          VENDORWATCH_MODEL: ${{ vars.VENDORWATCH_MODEL }}
         run: |
           AS_OF="${AS_OF:-$(date -u +%F)}"
           echo "AS_OF=$AS_OF" >> "$GITHUB_ENV"
@@ -70,7 +71,7 @@ jobs:
             cat out/monthly.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Prepare one decision branch per open change
-        if: env.PUBLISH == 'true'
+        if: env.PUBLISH == 'true' && steps.watch.outputs.selftest_failed == 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -89,7 +90,7 @@ jobs:
           done
           git checkout -q main
       - name: Open, update or close one issue per change
-        if: env.PUBLISH == 'true'
+        if: env.PUBLISH == 'true' && steps.watch.outputs.selftest_failed == 'false'
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
@@ -131,7 +132,7 @@ jobs:
               }
             }
       - name: Send each change to ServiceNow (only if configured)
-        if: env.PUBLISH == 'true' && env.HAS_SERVICENOW == 'true'
+        if: env.PUBLISH == 'true' && steps.watch.outputs.selftest_failed == 'false' && env.HAS_SERVICENOW == 'true'
         env:
           SERVICENOW_INSTANCE: ${{ secrets.SERVICENOW_INSTANCE }}
           SERVICENOW_USER: ${{ secrets.SERVICENOW_USER }}
@@ -140,7 +141,7 @@ jobs:
           SERVICENOW_TABLE: ${{ vars.SERVICENOW_TABLE }}
         run: vendorwatch servicenow --as-of "$AS_OF"
       - name: Raise the alarm if the self-test missed anything
-        if: steps.watch.outputs.selftest_failed == 'true'
+        if: always() && env.DRY_RUN == 'false' && steps.watch.outputs.selftest_failed == 'true'
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
@@ -149,7 +150,11 @@ jobs:
               title: `Watch self-test failed on ${process.env.AS_OF}: do not rely on this week's report`,
               body: 'The weekly self-test planted known AI changes and at least one was not caught. See the run log. ' +
                     `Run: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}` });
-            core.setFailed('Self-test failed');
+      - name: Fail the run if the self-test missed anything
+        if: always() && steps.watch.outputs.selftest_failed == 'true'
+        run: |
+          echo "::error::The watch missed a planted change. Review the self-test results in the run summary."
+          exit 1
       - name: Keep the evidence with the run
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

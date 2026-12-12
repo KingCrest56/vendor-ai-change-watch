@@ -35,7 +35,7 @@ None this month.
 ## What happened this month
 
 - 3 AI change(s) detected across 2 vendor(s).
-  - Lumen Notes: a new AI provider is processing your data (Tessellate AI), high
+  - Lumen Notes: the vendor disclosed a new AI processing role (Tessellate AI), high
   - Northstar Chat: a new or changed AI feature uses your content (Channel recap), medium
   - Lumen Notes: the vendor changed what it says about AI (AI wording), low
 - 2 decision(s) recorded by owners.

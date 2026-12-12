@@ -36,7 +36,7 @@ None this month.
 
 - 3 AI change(s) detected across 3 vendor(s).
   - Quorum CRM: the vendor's AI-training terms got looser (AI training), high
-  - Ledgerline: a new AI provider is processing your data (Quillmind), high
+  - Ledgerline: the vendor disclosed a new AI processing role (Quillmind), high
   - Atlas Docs: the vendor changed what it says about AI (AI wording), low
 - 3 decision(s) recorded by owners.
 

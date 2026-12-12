@@ -36,14 +36,16 @@ def cmd_watch(args) -> int:
     as_of = args.as_of
     policy, owners, vendors, snaps, decisions, problems, found, items = _items(args, as_of)
     caught, total, misses = selftest(vendors, snaps, policy, as_of)
-    client = client_from_env() if args.explain else None
+    client = client_from_env() if args.explain and not misses else None
+    captures = {(snap.vendor, snap.captured): snap for history in snaps.values() for snap in history}
     rows = []
     for i in items:
         f = i.finding
-        snap = [s for s in snaps[f.vendor] if s.captured <= max(as_of, f.detected)][-1]
+        snap = captures[(f.vendor, f.source_capture)]
         note, source, rejected = explain(f, list(snap.text.values()), client) if i.open else ("", "", [])
         rows.append({"id": f.id, "vendor": f.vendor, "vendor_name": vendors[f.vendor].name, "rule": f.rule,
                      "severity": f.severity, "subject": f.subject, "detected": str(f.detected), "due": str(f.due),
+                     "source_capture": snap.path,
                      "objection_deadline": str(f.objection_deadline or ""), "decides": f.decide,
                      "consult": f.consult, "state": i.state, "open": i.open, "note_source": source,
                      "note_rejected": rejected, "title": issue_title(i, vendors[f.vendor])})
@@ -80,8 +82,13 @@ def cmd_gate(args) -> int:
         for d in ds:
             f = by_id.get(cid)
             problems += dec.check(d, f, vendors.get(f.vendor) if f else None, owners, policy, as_of)
-    if args.chain and Path(args.chain).exists():
-        problems += dec.verify_chain(Path(args.chain).read_text(encoding="utf-8"), Path(args.decisions))
+    if args.chain:
+        chain = Path(args.chain)
+        if chain.is_file():
+            problems += dec.verify_chain(chain.read_text(encoding="utf-8"), Path(args.decisions),
+                                         recorded_folder=Path(args.root) / "decisions")
+        else:
+            problems.append("decision chain unavailable for verification")
     if problems:
         print("Decision check failed:\n" + "\n".join(f"- {p}" for p in problems))
         return 1
@@ -94,7 +101,10 @@ def cmd_chain(args) -> int:
     path = Path(args.chain)
     text = path.read_text(encoding="utf-8") if path.exists() else ""
     if args.action == "verify":
-        problems = dec.verify_chain(text, Path(args.decisions))
+        if not path.is_file():
+            print("Decision chain unavailable for verification.")
+            return 1
+        problems = dec.verify_chain(text, Path(args.decisions), recorded_folder=Path(args.decisions))
         print("\n".join(problems) if problems else "Decision chain intact.")
         return 1 if problems else 0
     problems = dec.verify_chain(text, Path(args.decisions))

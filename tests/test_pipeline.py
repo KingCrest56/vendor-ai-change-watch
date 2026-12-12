@@ -1,6 +1,7 @@
 import copy
 import dataclasses
 import datetime as dt
+import json
 import shutil
 from pathlib import Path
 
@@ -78,6 +79,38 @@ def test_watch_writes_issues_and_templates(tmp_path, capsys):
     assert tmpl["decided_by"] == "dir-client-services" and tmpl["co_signed_by"] == ["privacy", "procurement"]
     assert (tmp_path / "csv" / "changes.csv").read_text().count("\n") == 5
     assert "149 of 149" in capsys.readouterr().out
+
+
+def test_a_later_week_keeps_the_original_evidence_capture(tmp_path):
+    out = tmp_path / "watch.json"
+    assert main(["--decisions", str(tmp_path), "watch", "--as-of", "2027-10-31",
+                 "--issues", str(tmp_path), "--json", str(out)]) == 0
+    rows = {row["id"]: row for row in json.loads(out.read_text())["items"]}
+    lumen = rows["V-01-2026-11-16-AIW-01"]
+    assert lumen["source_capture"] == "snapshots/V-01/2026-11-16.yaml"
+    assert lumen["source_capture"] in (tmp_path / (lumen["id"] + ".md")).read_text()
+    lapse = rows["V-14-2027-09-29-AIW-06"]
+    assert lapse["source_capture"] < "snapshots/V-14/2027-09-29.yaml"
+    assert (ROOT / lapse["source_capture"]).is_file()
+
+
+def test_failed_selftest_suppresses_model_calls(tmp_path, monkeypatch):
+    monkeypatch.setattr(st, "run", lambda *args: (148, 149, ["synthetic miss"]))
+    monkeypatch.setattr("vendorwatch.cli.client_from_env", lambda: pytest.fail("Unexpected model client"))
+    out = tmp_path / "failed.json"
+    assert main(["--decisions", str(tmp_path), "watch", "--as-of", "2026-12-09",
+                 "--explain", "--json", str(out)]) == 2
+    assert {item["note_source"] for item in json.loads(out.read_text())["items"]} == {"template"}
+
+
+def test_explicit_chain_must_cover_recorded_decisions(tmp_path, capsys):
+    chain = tmp_path / "history.txt"
+    args = ["gate", "--as-of", "2026-12-09", "--chain", str(chain)]
+    assert main(args) == 1
+    assert "unavailable" in capsys.readouterr().out
+    chain.write_text("# empty history\n")
+    assert main(args) == 1
+    assert "no entry for previously recorded decision" in capsys.readouterr().out
 
 
 def test_gate_passes_clean_and_fails_on_a_bad_decision(tmp_path):

@@ -28,7 +28,7 @@ decision is recorded.
 
 | Field | Value |
 |---|---|
-| `short_description` | `[HIGH] Lumen Notes: a new AI provider is processing your data (Tessellate AI)` |
+| `short_description` | `[HIGH] Lumen Notes: the vendor disclosed a new AI processing role (Tessellate AI)` |
 | `correlation_id` | the change ID, for example `V-01-2026-11-16-AIW-01` |
 | `priority` | 2 high, 3 medium, 4 low |
 | `due_date` | the rule-set due date |

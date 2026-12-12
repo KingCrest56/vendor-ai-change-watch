@@ -1,0 +1,39 @@
+{
+  "fictional": true,
+  "source": "Illustrative admin-console readbacks created for the closure workpaper",
+  "finding": "V-04-2027-01-11-AIW-02",
+  "tenant": "acme-financial-demo",
+  "setting": "use_customer_content_for_model_training",
+  "records": [
+    {
+      "ticket": "CHG-4113",
+      "date": "2027-01-17",
+      "action": "Apply the tenant opt-out",
+      "performed_by": "crm-platform",
+      "before": { "at_utc": "2027-01-17T14:00:00Z", "value": true },
+      "after":  { "at_utc": "2027-01-17T14:06:00Z", "value": false },
+      "verification": {
+        "at_utc": "2027-01-17T15:10:00Z",
+        "reviewer": "tprm",
+        "tenant": "acme-financial-demo",
+        "method": "Read the setting from a separate read-only admin session",
+        "observed_value": false
+      }
+    },
+    {
+      "ticket": "CHG-4115",
+      "date": "2027-07-03",
+      "action": "Recheck the existing opt-out at renewal",
+      "performed_by": "crm-platform",
+      "before": { "at_utc": "2027-07-03T13:50:00Z", "value": false },
+      "after":  { "at_utc": "2027-07-03T13:53:00Z", "value": false },
+      "verification": {
+        "at_utc": "2027-07-03T14:15:00Z",
+        "reviewer": "tprm",
+        "tenant": "acme-financial-demo",
+        "method": "Repeat the read-only tenant check against the renewal ticket",
+        "observed_value": false
+      }
+    }
+  ]
+}

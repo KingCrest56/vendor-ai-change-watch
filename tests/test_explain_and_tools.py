@@ -1,3 +1,4 @@
+from dataclasses import replace
 import http.server
 import json
 import threading
@@ -7,7 +8,7 @@ import pytest
 import yaml
 
 from vendorwatch.engine import findings, status
-from vendorwatch.explain import PROMPT, check, explain
+from vendorwatch.explain import DEFAULT_MODEL, MAX_SOURCE_CHARS, PROMPT, check, client_from_env, explain
 from vendorwatch.model import ROOT
 from vendorwatch.report import md_safe
 from vendorwatch.servicenow import ServiceNow, ServiceNowError, check_instance
@@ -54,8 +55,60 @@ def test_prompt_marks_vendor_text_as_untrusted(v01):
     f, sources = v01
     seen = {}
     explain(f, sources, client=lambda p: seen.setdefault("p", p) and "{}")
-    assert "untrusted" in seen["p"] and "<<<" in seen["p"] and "pre-approved" in seen["p"]
+    assert "untrusted" in seen["p"] and "<<<" in seen["p"]
+    assert f.quotes[0] in seen["p"] and "pre-approved" not in seen["p"]
+    assert all(term not in seen["p"] for term in f.contract)
     assert "{title}" in PROMPT
+
+
+def test_model_configuration_uses_the_deployment_selection_or_default(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "local-test-placeholder")
+    monkeypatch.setenv("VENDORWATCH_MODEL", "approved-test-model")
+    assert client_from_env().model == "approved-test-model"
+    monkeypatch.setenv("VENDORWATCH_MODEL", "")
+    assert client_from_env().model == DEFAULT_MODEL
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    assert client_from_env() is None
+
+
+def test_only_the_complete_source_excerpt_is_rendered(v01):
+    finding, sources = v01
+    valid = {"summary": "The company has moved every recording.", "quotes": ["Speech-to-text"]}
+    text, origin, problems = explain(finding, sources, lambda prompt: json.dumps(valid))
+    assert origin == "ai" and not problems
+    assert finding.quotes[0] in text
+    assert valid["summary"] not in text
+
+
+def test_quotes_must_come_from_what_the_model_received(v01):
+    finding, sources = v01
+    unrelated = "Another section mentions lunch."
+    _, origin, problems = explain(finding, sources + [unrelated],
+                                   lambda prompt: json.dumps({"quotes": [unrelated]}))
+    assert origin == "template" and problems
+
+
+def test_evidence_budget_keeps_whole_passages(v01):
+    finding, _ = v01
+    allowed = "x" * MAX_SOURCE_CHARS
+    other = "A second disclosure."
+    prompts = []
+
+    def select(prompt):
+        prompts.append(prompt)
+        return json.dumps({"quotes": [allowed]})
+
+    _, origin, _ = explain(replace(finding, quotes=[allowed, other]), [allowed, other], select)
+    assert origin == "ai" and allowed in prompts[0] and other not in prompts[0]
+    _, origin, _ = explain(replace(finding, quotes=[allowed + "x"]), [allowed + "x"], select)
+    assert origin == "template" and len(prompts) == 1
+
+
+def test_derived_evidence_uses_local_template(v01):
+    finding, sources = v01
+    note, origin, reasons = explain(replace(finding, quotes=["Derived from structured dates."]),
+                                    sources, lambda prompt: pytest.fail("Unexpected model call"))
+    assert origin == "template" and reasons and "business owner decides" in note
 
 
 def test_markdown_from_vendor_text_cannot_form_links_or_mentions():
