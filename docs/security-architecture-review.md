@@ -21,6 +21,8 @@ I would ask Client Services which workflows use recordings and transcripts, ask 
 
 ## How I would evaluate the optional AI
 
+The scheduled workflow uses the fixed note unless an administrator supplies an API key. For an approved trial, the administrator can select a model with the `VENDORWATCH_MODEL` repository variable. A dated dry run keeps the model offline. If the self-test misses a planted change, the run fails. Only a live run opens a monitoring issue.
+
 For the Lumen finding, the earlier prompt included 803 characters of vendor text. The revised prompt includes 85. Both counts cover the source passage only. A local test double reproduced the comparison without calling a model. This measures data exposure for one synthetic example. Live token cost, latency and reviewer time still need to be measured.
 
 I would give reviewers the same unseen cases with either the fixed note or the optional excerpt selection, hiding which version they received where practical. Record time to a defensible recommendation, unsupported assertions, missed deadlines, template fallbacks, latency and cost per reviewed finding. Keep owner and co-signer accuracy separate. On the published rerun, detection was 38/38 and routing was 36/38. Before promoting a model or rule change, score a fresh, untouched set. Disable optional inference if the benefits do not justify the extra data processing. [Evaluation records](independent-review.md)

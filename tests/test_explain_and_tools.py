@@ -8,7 +8,7 @@ import pytest
 import yaml
 
 from vendorwatch.engine import findings, status
-from vendorwatch.explain import MAX_SOURCE_CHARS, PROMPT, check, explain
+from vendorwatch.explain import DEFAULT_MODEL, MAX_SOURCE_CHARS, PROMPT, check, client_from_env, explain
 from vendorwatch.model import ROOT
 from vendorwatch.report import md_safe
 from vendorwatch.servicenow import ServiceNow, ServiceNowError, check_instance
@@ -59,6 +59,16 @@ def test_prompt_marks_vendor_text_as_untrusted(v01):
     assert f.quotes[0] in seen["p"] and "pre-approved" not in seen["p"]
     assert all(term not in seen["p"] for term in f.contract)
     assert "{title}" in PROMPT
+
+
+def test_model_configuration_uses_the_deployment_selection_or_default(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "local-test-placeholder")
+    monkeypatch.setenv("VENDORWATCH_MODEL", "approved-test-model")
+    assert client_from_env().model == "approved-test-model"
+    monkeypatch.setenv("VENDORWATCH_MODEL", "")
+    assert client_from_env().model == DEFAULT_MODEL
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    assert client_from_env() is None
 
 
 def test_only_the_complete_source_excerpt_is_rendered(v01):
